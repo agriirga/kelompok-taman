@@ -1,0 +1,1 @@
+&nbsp; &nbsp; &nbsp; {!! Form::submit ('Apply Pekerjaan',['class'=>'btn btn-success waves-effect', 'onclick'=> "return confirm('Yakin akan Apply Pekerjaan ?')"]) !!} 

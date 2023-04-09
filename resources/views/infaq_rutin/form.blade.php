@@ -1,0 +1,146 @@
+<div class="row">
+
+    <div class="col-sm-6">
+        <div class="form-group form-float{{ $errors->has('bulan') ? 'has-error': '' }} ">
+            {!! Form::label('bulan', 'Bulan ', ['class'=>'form-label']) !!}
+            <div class="form-line">
+                {!! Form::select ('bulan', App\mBulan::get()->pluck('nama_bulan','id'),null,[
+                    'class' => 'js-selectize',
+                    'placeholder' => 'Pilih Bulan',
+                    ]) 
+                !!}  
+            </div>
+            {!! $errors->first('bulan', '<p class="error">:message</p>') !!}
+        </div>
+    </div>
+
+
+
+    <div class="col-sm-6">
+        <div class="form-group form-float{{ $errors->has('tahun') ? 'has-error': '' }} ">
+            {!! Form::label('tahun', 'Tahun ', ['class'=>'form-label']) !!}
+            <div class="form-line">
+                {!! Form::select ('tahun', $tahun, null,[
+                    'class' => 'js-selectize',
+                    'placeholder' => 'Pilih Tahun',
+                    ]) 
+                !!}  
+            </div>
+            {!! $errors->first('tahun', '<p class="error">:message</p>') !!}
+        </div>
+    </div>
+
+    <div class="col-sm-4">
+        <div class="form-group form-float{{ $errors->has('ir') ? 'has-error': '' }} ">
+            {!! Form::label('ir', 'IR (%) ', ['class'=>'form-label']) !!}
+            <div class="form-line">
+                {!! Form::number('ir', null, ['class'=>'form-control']) !!} 
+            </div>
+            {!! $errors->first('ir', '<p class="error">:message</p>') !!}
+        </div>
+    </div>
+
+    <div class="col-sm-4">
+        <div class="form-group form-float{{ $errors->has('seperempat_ir') ? 'has-error': '' }} ">
+            {!! Form::label('seperempat_ir', '1/4 % Pemb. Masjid Daerah', ['class'=>'form-label']) !!}
+            <div class="form-line">
+                {!! Form::number('seperempat_ir', null, ['class'=>'form-control']) !!} 
+            </div>
+            {!! $errors->first('seperempat_ir', '<p class="error">:message</p>') !!}
+        </div>
+    </div>
+
+    <div class="col-sm-4">
+        <div class="form-group form-float{{ $errors->has('jimpitan') ? 'has-error': '' }} ">
+            {!! Form::label('jimpitan', 'Jimpitan', ['class'=>'form-label']) !!}
+            <div class="form-line">
+                {!! Form::number('jimpitan', null, ['class'=>'form-control']) !!} 
+            </div>
+            {!! $errors->first('jimpitan', '<p class="error">:message</p>') !!}
+        </div>
+    </div>
+
+    <div class="col-sm-4">
+        <div class="form-group form-float{{ $errors->has('siar2_sdit') ? 'has-error': '' }} ">
+            {!! Form::label('siar2_sdit', 'Siar-Siar SDIT', ['class'=>'form-label']) !!}
+            <div class="form-line">
+                {!! Form::number('siar2_sdit', null, ['class'=>'form-control']) !!} 
+            </div>
+            {!! $errors->first('siar2_sdit', '<p class="error">:message</p>') !!}
+        </div>
+    </div>
+
+    <div class="col-sm-4">
+        <div class="form-group form-float{{ $errors->has('beras_pondok') ? 'has-error': '' }} ">
+            {!! Form::label('beras_pondok', 'Beras Pondok', ['class'=>'form-label']) !!}
+            <div class="form-line">
+                {!! Form::number('beras_pondok', null, ['class'=>'form-control']) !!} 
+            </div>
+            {!! $errors->first('beras_pondok', '<p class="error">:message</p>') !!}
+        </div>
+    </div>
+
+    <div class="col-sm-4">
+        <div class="form-group form-float{{ $errors->has('sodaqoh_daerah_desa_kelompok') ? 'has-error': '' }} ">
+            {!! Form::label('sodaqoh_daerah_desa_kelompok', 'Sodaqoh Keg. Daerah, Desa, Kelompok', ['class'=>'form-label']) !!}
+            <div class="form-line">
+                {!! Form::number('sodaqoh_daerah_desa_kelompok', null, ['class'=>'form-control']) !!} 
+            </div>
+            {!! $errors->first('sodaqoh_daerah_desa_kelompok', '<p class="error">:message</p>') !!}
+        </div>
+    </div>
+
+    <div class="col-sm-3">
+        <div class="form-group form-float{{ $errors->has('dhuafa') ? 'has-error': '' }} ">
+            {!! Form::label('dhuafa', 'Duafa', ['class'=>'form-label']) !!}
+            <div class="form-line">
+                {!! Form::number('dhuafa', null, ['class'=>'form-control']) !!} 
+            </div>
+            {!! $errors->first('dhuafa', '<p class="error">:message</p>') !!}
+        </div>
+    </div>
+
+    <div class="col-sm-3">
+        <div class="form-group form-float{{ $errors->has('infaq_daerah') ? 'has-error': '' }} ">
+            {!! Form::label('infaq_daerah', 'Infaq Daerah', ['class'=>'form-label']) !!}
+            <div class="form-line">
+                {!! Form::number('infaq_daerah', null, ['class'=>'form-control']) !!} 
+            </div>
+            {!! $errors->first('infaq_daerah', '<p class="error">:message</p>') !!}
+        </div>
+    </div>
+
+    <div class="col-sm-3">
+        <div class="form-group form-float{{ $errors->has('infaq_desa') ? 'has-error': '' }} ">
+            {!! Form::label('infaq_desa', 'Infaq Desa', ['class'=>'form-label']) !!}
+            <div class="form-line">
+                {!! Form::number('infaq_desa', null, ['class'=>'form-control']) !!} 
+            </div>
+            {!! $errors->first('infaq_desa', '<p class="error">:message</p>') !!}
+        </div>
+    </div>
+
+    <div class="col-sm-3">
+        <div class="form-group form-float{{ $errors->has('infaq_kelompok') ? 'has-error': '' }} ">
+            {!! Form::label('infaq_kelompok', 'Infaq Kelompok', ['class'=>'form-label']) !!}
+            <div class="form-line">
+                {!! Form::number('infaq_kelompok', null, ['class'=>'form-control']) !!} 
+            </div>
+            {!! $errors->first('infaq_kelompok', '<p class="error">:message</p>') !!}
+        </div>
+    </div>
+
+
+
+    <!-- <div class="col-sm-6">
+        <div class="form-group form-float{{ $errors->has('project_description') ? 'has-error': '' }} ">
+            {!! Form::label('project_description', 'Deskripsi Proyek ', ['class'=>'form-label']) !!}
+            <div class="form-line">
+                {!! Form::text('project_description', null, ['class'=>'form-control']) !!} 
+            </div>
+            {!! $errors->first('project_description', '<p class="error">:message</p>') !!}
+        </div>
+    </div> -->
+</div>
+
+{!! Form::submit ('Simpan',['class'=>'btn btn-primary waves-effect']) !!}  
