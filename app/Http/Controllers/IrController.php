@@ -10,7 +10,7 @@ use App\tInfaqRutin;
 use App\tIrDetail;
 
 use Auth;
-
+use Alert;
 
 class IrController extends Controller
 {

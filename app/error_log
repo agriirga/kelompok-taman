@@ -1,0 +1,4 @@
+[09-Apr-2023 08:24:17 UTC] PHP Fatal error:  Uncaught Error: Class 'Illuminate\Database\Eloquent\Model' not found in /home/lnxyz/kelompok_taman/taman/app/tIrDetail.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/lnxyz/kelompok_taman/taman/app/tIrDetail.php on line 7
