@@ -20,7 +20,12 @@
                 <div class="body">
                     <div class="row clearfix">
                         <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                            <p> <a class="btn bg-green waves-effect" href="{{ route('infaq_rutin.create') }}">Tambah IR</a> </p>
+                            <a class="btn btn-success btn-circle-lg waves-effect waves-circle waves-float" 
+                                href="{{ route('infaq_rutin.create') }}">
+                                <i class="material-icons">add</i>
+                            </a> 
+                            
+                              
                             <div class="table-responsive">
                                 {!! $dataTable->table(['class' => 'table-striped', 'width' => '100%', true]) !!}
                             </div>

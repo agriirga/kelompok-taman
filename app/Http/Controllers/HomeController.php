@@ -28,7 +28,7 @@ class HomeController extends Controller
     {
         // $fh = new FreelanceHelper();
         // $fh->getFreelanceCount();
-        
-        return view('home');
+        return redirect(route('infaq_rutin.index'));
+        // return view('home');
     }
 }

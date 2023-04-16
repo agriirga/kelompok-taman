@@ -33,6 +33,14 @@ class PersonalIrDataTable extends DataTable
 
             })
 
+            ->editColumn('jumlah_total', function($request){
+                
+                $total = number_format( $request->jumlah_total , 0 , '.' , ',' ); 
+                return $total;
+            })
+
+            
+
             ->addColumn('delete', function($request){ 
                  
                 
@@ -77,7 +85,7 @@ class PersonalIrDataTable extends DataTable
 
         ->parameters([
             'buttons' => [],
-            'dom' => '<"row"<"col-sm-4"l><"col-sm-5"B><"col-sm-3"f>><"row"<"col-sm-12"tr>><"row"<"col-sm-5"i><"col-sm-7"p>>',  
+            'dom' => '<"row"<"col-sm-5"B>><"row"<"col-sm-12"tr>>',  
         ]);
     }
 
@@ -89,8 +97,8 @@ class PersonalIrDataTable extends DataTable
     protected function getColumns()
     {
         return [
-            (['data'=> 'edit' ,'name' => 'edit' , 'title' => '' ,'orderable' => false,'searchable' => false, 'exportable' => false, 'printable'  => false, 'width' => '25px']),
-            (['data'=> 'delete' ,'name' => 'delete' , 'title' => '' ,'orderable' => false,'searchable' => false, 'exportable' => false, 'printable'  => false, 'width' => '25px']),
+            // (['data'=> 'edit' ,'name' => 'edit' , 'title' => '' ,'orderable' => false,'searchable' => false, 'exportable' => false, 'printable'  => false, 'width' => '25px']),
+            // (['data'=> 'delete' ,'name' => 'delete' , 'title' => '' ,'orderable' => false,'searchable' => false, 'exportable' => false, 'printable'  => false, 'width' => '25px']),
             (['data'=> 'bulan.nama_bulan' ,'name' => 'bulan.nama_bulan' , 'title' => 'Bulan']),
             (['data'=> 'tahun' ,'name' => 'tahun' , 'title' => 'Tahun']),
             (['data'=> 'jumlah_total' ,'name' => 'jumlah_total' , 'title' => 'Jumlah (Rupiah)']),

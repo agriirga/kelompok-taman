@@ -25,9 +25,9 @@
                     <div class="row clearfix">
                         <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                             <div class="input-group input-group-lg">
-                                <h1 align="center">Selamat Datang</h1>
-                                <h4 align="center">Freelance</h4>
-                                <h4 align="center">PT Industri Kereta Api (Persero)</h4>
+                                <h1 align="center">Aplikasi IR </h1>
+                                <h4 align="center">Kelompok Taman, Madiun Kota</h4>
+
                             </div>
                         </div>
                     </div>

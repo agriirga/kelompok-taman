@@ -68,7 +68,7 @@
                     </a>
                     <ul class="ml-menu">
                         <li>
-                            <a href="{{ route('infaq_rutin.index') }}">Dafar IR Saya</a>
+                            <a href="{{ route('infaq_rutin.index') }}">Daftar IR Saya</a>
                         </li>
 
                         <li>

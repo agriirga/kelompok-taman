@@ -10,6 +10,7 @@ use App\tInfaqRutin;
 use App\tIrDetail;
 
 use Auth;
+use Alert;
 
 
 class IrController extends Controller
@@ -22,6 +23,7 @@ class IrController extends Controller
     public function index(PersonalIrDataTable $dataTable)
     {
         return $dataTable->render('infaq_rutin.index');
+        // return view('infaq_rutin.index2');
     }
 
     /**
@@ -50,6 +52,8 @@ class IrController extends Controller
      */
     public function store(Request $request)
     {
+        // dd($request);
+        
         $this->validate($request,[
             'bulan' => 'required',
             'tahun' => 'required',

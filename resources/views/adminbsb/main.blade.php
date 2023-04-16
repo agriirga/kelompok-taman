@@ -46,6 +46,9 @@
     <!-- AdminBSB Themes. You can choose a theme from css/themes instead of get all themes -->
     <link href="{{ asset('adminbsb/css/themes/all-themes.css') }}" rel="stylesheet" />
 
+    <!-- CSS only -->
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css" integrity="sha384-OgVRvuATP1z7JjHLkuOU7Xw704+h835Lr+6QL9UvYjZE3Ipu6Tp75j7Bh/kR0JKI" crossorigin="anonymous">
+
     
   <!-- Sweet Alert -->
   <link href="{{asset('css/sweetalert.css')}}" rel ="stylesheet">

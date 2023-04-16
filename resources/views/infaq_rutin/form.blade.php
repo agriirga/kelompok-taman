@@ -34,9 +34,12 @@
         <div class="form-group form-float{{ $errors->has('ir') ? 'has-error': '' }} ">
             {!! Form::label('ir', 'IR (%) ', ['class'=>'form-label']) !!}
             <div class="form-line">
-                {!! Form::number('ir', null, ['class'=>'form-control']) !!} 
+                {!! Form::text('display_ir', null, ['class'=>'form-control','oninput' => 'getChange(this)']) !!} 
+                {!! Form::hidden('ir', 0, ['class'=>'form-control','onchange' => 'calculateSum()']) !!} 
             </div>
             {!! $errors->first('ir', '<p class="error">:message</p>') !!}
+
+            <input type="hidden" id="originaIrValue" name="originalValue" value="">
         </div>
     </div>
 
@@ -44,7 +47,8 @@
         <div class="form-group form-float{{ $errors->has('seperempat_ir') ? 'has-error': '' }} ">
             {!! Form::label('seperempat_ir', '1/4 % Pemb. Masjid Daerah', ['class'=>'form-label']) !!}
             <div class="form-line">
-                {!! Form::number('seperempat_ir', null, ['class'=>'form-control']) !!} 
+                {!! Form::text('display_seperempat_ir', null, ['class'=>'form-control','oninput' => 'getChange(this)']) !!} 
+                {!! Form::hidden('seperempat_ir', 0, ['class'=>'form-control','onchange' => 'calculateSum()']) !!} 
             </div>
             {!! $errors->first('seperempat_ir', '<p class="error">:message</p>') !!}
         </div>
@@ -54,7 +58,8 @@
         <div class="form-group form-float{{ $errors->has('jimpitan') ? 'has-error': '' }} ">
             {!! Form::label('jimpitan', 'Jimpitan', ['class'=>'form-label']) !!}
             <div class="form-line">
-                {!! Form::number('jimpitan', null, ['class'=>'form-control']) !!} 
+                {!! Form::text('display_jimpitan', null, ['class'=>'form-control','oninput' => 'getChange(this)']) !!} 
+                {!! Form::hidden('jimpitan', 0, ['class'=>'form-control','onchange' => 'calculateSum()']) !!} 
             </div>
             {!! $errors->first('jimpitan', '<p class="error">:message</p>') !!}
         </div>
@@ -64,7 +69,9 @@
         <div class="form-group form-float{{ $errors->has('siar2_sdit') ? 'has-error': '' }} ">
             {!! Form::label('siar2_sdit', 'Siar-Siar SDIT', ['class'=>'form-label']) !!}
             <div class="form-line">
-                {!! Form::number('siar2_sdit', null, ['class'=>'form-control']) !!} 
+                {!! Form::text('display_siar2_sdit', null, ['class'=>'form-control','oninput' => 'getChange(this)']) !!} 
+                
+                {!! Form::hidden('siar2_sdit', 0, ['class'=>'form-control','onchange' => 'calculateSum()']) !!} 
             </div>
             {!! $errors->first('siar2_sdit', '<p class="error">:message</p>') !!}
         </div>
@@ -74,7 +81,8 @@
         <div class="form-group form-float{{ $errors->has('beras_pondok') ? 'has-error': '' }} ">
             {!! Form::label('beras_pondok', 'Beras Pondok', ['class'=>'form-label']) !!}
             <div class="form-line">
-                {!! Form::number('beras_pondok', null, ['class'=>'form-control']) !!} 
+                {!! Form::text('display_beras_pondok', null, ['class'=>'form-control','oninput' => 'getChange(this)']) !!} 
+                {!! Form::hidden('beras_pondok', 0, ['class'=>'form-control','onchange' => 'calculateSum()']) !!} 
             </div>
             {!! $errors->first('beras_pondok', '<p class="error">:message</p>') !!}
         </div>
@@ -84,7 +92,9 @@
         <div class="form-group form-float{{ $errors->has('sodaqoh_daerah_desa_kelompok') ? 'has-error': '' }} ">
             {!! Form::label('sodaqoh_daerah_desa_kelompok', 'Sodaqoh Keg. Daerah, Desa, Kelompok', ['class'=>'form-label']) !!}
             <div class="form-line">
-                {!! Form::number('sodaqoh_daerah_desa_kelompok', null, ['class'=>'form-control']) !!} 
+                {!! Form::text('display_sodaqoh_daerah_desa_kelompok', null, ['class'=>'form-control','oninput' => 'getChange(this)']) !!} 
+               
+                {!! Form::hidden('sodaqoh_daerah_desa_kelompok', 0, ['class'=>'form-control','onchange' => 'calculateSum()']) !!} 
             </div>
             {!! $errors->first('sodaqoh_daerah_desa_kelompok', '<p class="error">:message</p>') !!}
         </div>
@@ -92,9 +102,11 @@
 
     <div class="col-sm-3">
         <div class="form-group form-float{{ $errors->has('dhuafa') ? 'has-error': '' }} ">
-            {!! Form::label('dhuafa', 'Duafa', ['class'=>'form-label']) !!}
+            {!! Form::label('dhuafa', 'Dhuafa', ['class'=>'form-label']) !!}
             <div class="form-line">
-                {!! Form::number('dhuafa', null, ['class'=>'form-control']) !!} 
+                {!! Form::text('display_dhuafa', null, ['class'=>'form-control','oninput' => 'getChange(this)']) !!} 
+               
+                {!! Form::hidden('dhuafa', 0, ['class'=>'form-control','onchange' => 'calculateSum()']) !!} 
             </div>
             {!! $errors->first('dhuafa', '<p class="error">:message</p>') !!}
         </div>
@@ -104,7 +116,8 @@
         <div class="form-group form-float{{ $errors->has('infaq_daerah') ? 'has-error': '' }} ">
             {!! Form::label('infaq_daerah', 'Infaq Daerah', ['class'=>'form-label']) !!}
             <div class="form-line">
-                {!! Form::number('infaq_daerah', null, ['class'=>'form-control']) !!} 
+                {!! Form::text('display_infaq_daerah', null, ['class'=>'form-control','oninput' => 'getChange(this)']) !!} 
+                {!! Form::hidden('infaq_daerah', 0, ['class'=>'form-control','onchange' => 'calculateSum()']) !!} 
             </div>
             {!! $errors->first('infaq_daerah', '<p class="error">:message</p>') !!}
         </div>
@@ -114,7 +127,8 @@
         <div class="form-group form-float{{ $errors->has('infaq_desa') ? 'has-error': '' }} ">
             {!! Form::label('infaq_desa', 'Infaq Desa', ['class'=>'form-label']) !!}
             <div class="form-line">
-                {!! Form::number('infaq_desa', null, ['class'=>'form-control']) !!} 
+                {!! Form::text('display_infaq_desa', null, ['class'=>'form-control','oninput' => 'getChange(this)']) !!} 
+                {!! Form::hidden('infaq_desa', 0, ['class'=>'form-control','onchange' => 'calculateSum()']) !!} 
             </div>
             {!! $errors->first('infaq_desa', '<p class="error">:message</p>') !!}
         </div>
@@ -124,9 +138,19 @@
         <div class="form-group form-float{{ $errors->has('infaq_kelompok') ? 'has-error': '' }} ">
             {!! Form::label('infaq_kelompok', 'Infaq Kelompok', ['class'=>'form-label']) !!}
             <div class="form-line">
-                {!! Form::number('infaq_kelompok', null, ['class'=>'form-control']) !!} 
+                {!! Form::text('display_infaq_kelompok', null, ['class'=>'form-control','oninput' => 'getChange(this)']) !!} 
+                {!! Form::hidden('infaq_kelompok', 0, ['class'=>'form-control','onchange' => 'calculateSum()']) !!} 
             </div>
             {!! $errors->first('infaq_kelompok', '<p class="error">:message</p>') !!}
+        </div>
+    </div>
+
+    <div class="col-sm-3">
+        <div class="form-group form-float{{ $errors->has('total_amount') ? 'has-error': '' }} ">
+            {!! Form::label('total_amount', 'Jumlah Total', ['class'=>'form-label']) !!}
+            <div class="form-line">
+                {!! Form::text('total_amount', null, ['id' => 'total_amount','readonly' => 'readonly','class'=>'form-control']) !!} 
+            </div>
         </div>
     </div>
 
@@ -144,3 +168,5 @@
 </div>
 
 {!! Form::submit ('Simpan',['class'=>'btn btn-primary waves-effect']) !!}  
+
+
