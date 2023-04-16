@@ -1,0 +1,30 @@
+[09-Apr-2023 08:50:00 UTC] PHP Fatal error:  During inheritance of ArrayAccess: Uncaught ErrorException: Return type of Illuminate\Http\Request::offsetExists($offset) should either be compatible with ArrayAccess::offsetExists(mixed $offset): bool, or the #[\ReturnTypeWillChange] attribute should be used to temporarily suppress the notice in /home/lnxyz/taman/vendor/laravel/framework/src/Illuminate/Http/Request.php:552
+Stack trace:
+#0 /home/lnxyz/taman/vendor/laravel/framework/src/Illuminate/Http/Request.php(15): Illuminate\Foundation\Bootstrap\HandleExceptions->handleError()
+#1 /home/lnxyz/taman/vendor/composer/ClassLoader.php(571): include('/home/lnxyz/tam...')
+#2 /home/lnxyz/taman/vendor/composer/ClassLoader.php(428): Composer\Autoload\includeFile()
+#3 /home/lnxyz/taman/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/SetRequestForConsole.php(31): Composer\Autoload\ClassLoader->loadClass()
+#4 /home/lnxyz/taman/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(208): Illuminate\Foundation\Bootstrap\SetRequestForConsole->bootstrap()
+#5 /home/lnxyz/taman/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(267): Illuminate\Foundation\Application->bootstrapWith()
+#6 /home/lnxyz/taman/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(114): Illuminate\Foundation\Console\Kernel->bootstrap()
+#7 /home/lnxyz/taman/artisan(35): Illuminate\Foundation\Console\Kernel->handle()
+#8 {main} in /home/lnxyz/taman/vendor/laravel/framework/src/Illuminate/Http/Request.php on line 15
+[09-Apr-2023 08:50:00 UTC] PHP Fatal error:  Uncaught ErrorException: Method ReflectionParameter::getClass() is deprecated in /home/lnxyz/taman/vendor/laravel/framework/src/Illuminate/Container/Container.php:788
+Stack trace:
+#0 /home/lnxyz/taman/vendor/laravel/framework/src/Illuminate/Container/Container.php(788): Illuminate\Foundation\Bootstrap\HandleExceptions->handleError()
+#1 /home/lnxyz/taman/vendor/laravel/framework/src/Illuminate/Container/Container.php(757): Illuminate\Container\Container->resolveDependencies()
+#2 /home/lnxyz/taman/vendor/laravel/framework/src/Illuminate/Container/Container.php(608): Illuminate\Container\Container->build()
+#3 /home/lnxyz/taman/vendor/laravel/framework/src/Illuminate/Container/Container.php(564): Illuminate\Container\Container->resolve()
+#4 /home/lnxyz/taman/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(709): Illuminate\Container\Container->makeWith()
+#5 /home/lnxyz/taman/vendor/laravel/framework/src/Illuminate/Container/Container.php(248): Illuminate\Foundation\Application->makeWith()
+#6 /home/lnxyz/taman/vendor/laravel/framework/src/Illuminate/Container/Container.php(726): Illuminate\Container\Container->Illuminate\Container\{closure}()
+#7 /home/lnxyz/taman/vendor/laravel/framework/src/Illuminate/Container/Container.php(608): Illuminate\Container\Container->build()
+#8 /home/lnxyz/taman/vendor/laravel/framework/src/Illuminate/Container/Container.php(575): Illuminate\Container\Container->resolve()
+#9 /home/lnxyz/taman/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(728): Illuminate\Container\Container->make()
+#10 /home/lnxyz/taman/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php(159): Illuminate\Foundation\Application->make()
+#11 /home/lnxyz/taman/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php(101): Illuminate\Foundation\Bootstrap\HandleExceptions->getExceptionHandler()
+#12 /home/lnxyz/taman/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php(87): Illuminate\Foundation\Bootstrap\HandleExceptions->renderForConsole()
+#13 /home/lnxyz/taman/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php(123): Illuminate\Foundation\Bootstrap\HandleExceptions->handleException()
+#14 [internal function]: Illuminate\Foundation\Bootstrap\HandleExceptions->handleShutdown()
+#15 {main}
+  thrown in /home/lnxyz/taman/vendor/laravel/framework/src/Illuminate/Container/Container.php on line 788
