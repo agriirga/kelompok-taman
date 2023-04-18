@@ -4,9 +4,9 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-class KorelasiNote extends Model
+class Korelasi extends Model
 {
-    protected $table = 'korelasi_note';
+    protected $table = 'korelasi';
     protected $guarded = [''];
 
 }

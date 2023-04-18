@@ -13,7 +13,7 @@ class CreateKorelasiNotesTable extends Migration
      */
     public function up()
     {
-        Schema::create('korelasi_note', function (Blueprint $table) {
+        Schema::create('korelasi', function (Blueprint $table) {
             $table->increments('id');
 
             $table->string('nama_jabatan',10);
