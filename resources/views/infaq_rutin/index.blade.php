@@ -20,10 +20,12 @@
                 <div class="body">
                     <div class="row clearfix">
                         <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                            <a class="btn btn-success btn-circle-lg waves-effect waves-circle waves-float" 
-                                href="{{ route('infaq_rutin.create') }}">
-                                <i class="material-icons">add</i>
-                            </a> 
+                            <p>
+                                <a class="btn btn-success btn-circle-lg waves-effect waves-circle waves-float" 
+                                    href="{{ route('infaq_rutin.create') }}">
+                                    <i class="material-icons">add</i>
+                                </a> 
+                            </p>
                             
                               
                             <div class="table-responsive">

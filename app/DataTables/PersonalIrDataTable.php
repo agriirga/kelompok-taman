@@ -39,6 +39,9 @@ class PersonalIrDataTable extends DataTable
                 return $total;
             })
 
+            ->addColumn('periode',function($request){
+                return $request->month->nama_bulan .  ' - '. $request->tahun;
+            })
             
 
             ->addColumn('delete', function($request){ 
@@ -56,7 +59,7 @@ class PersonalIrDataTable extends DataTable
 
             })
 
-        ->rawColumns(['edit','delete'])
+        ->rawColumns(['edit','delete','periode'])
         ->make('true');
     }
 
@@ -67,7 +70,7 @@ class PersonalIrDataTable extends DataTable
      */
     public function query()
     {
-        $query = tInfaqRutin::with('bulan','status')
+        $query = tInfaqRutin::with('month','status')
             ->where('user_id',Auth::id())->select('t_infaq_rutin.*');
 
         return $this->applyScopes($query);
@@ -99,8 +102,9 @@ class PersonalIrDataTable extends DataTable
         return [
             // (['data'=> 'edit' ,'name' => 'edit' , 'title' => '' ,'orderable' => false,'searchable' => false, 'exportable' => false, 'printable'  => false, 'width' => '25px']),
             // (['data'=> 'delete' ,'name' => 'delete' , 'title' => '' ,'orderable' => false,'searchable' => false, 'exportable' => false, 'printable'  => false, 'width' => '25px']),
-            (['data'=> 'bulan.nama_bulan' ,'name' => 'bulan.nama_bulan' , 'title' => 'Bulan']),
-            (['data'=> 'tahun' ,'name' => 'tahun' , 'title' => 'Tahun']),
+            // (['data'=> 'bulan.nama_bulan' ,'name' => 'bulan.nama_bulan' , 'title' => 'Bulan']),
+            // (['data'=> 'tahun' ,'name' => 'tahun' , 'title' => 'Tahun']),
+            (['data'=> 'periode' ,'name' => 'periode' , 'title' => 'Periode']),            
             (['data'=> 'jumlah_total' ,'name' => 'jumlah_total' , 'title' => 'Jumlah (Rupiah)']),
             (['data'=> 'status.nama_status' ,'name' => 'status.nama_status' , 'title' => 'Status']),
             

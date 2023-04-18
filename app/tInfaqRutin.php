@@ -9,7 +9,7 @@ class tInfaqRutin extends Model
     protected $table = 't_infaq_rutin';
     protected $guarded = [];
 
-    public function bulan(){
+    public function month(){
         return $this->belongsTo('App\mBulan','bulan','id');
     }
 

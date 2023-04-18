@@ -110,14 +110,42 @@
         var ir = parseInt(document.getElementById("ir").value);
         var sodaqoh_daerah_desa_kelompok = parseInt(document.getElementById("sodaqoh_daerah_desa_kelompok").value);
 
+        var jatah_daerah = parseInt(document.getElementById("jatah_daerah").value);
+        var dpp_ldii_jatim = parseInt(document.getElementById("dpp_ldii_jatim").value);
+        
+        var sepeda_motor = parseInt(document.getElementById("sepeda_motor").value);
+        var thr = parseInt(document.getElementById("thr").value);
+        var jatah_dapur = parseInt(document.getElementById("jatah_dapur").value);
+        var nuansa = parseInt(document.getElementById("nuansa").value);
+        var jatah_desa = parseInt(document.getElementById("jatah_desa").value);
 
 
-        if (isNaN(infaq_kelompok)) {
-            infaq_kelompok = 0;
+        if (isNaN(jatah_daerah)) {
+            jatah_daerah = 0;
         } 
 
-        if (isNaN(infaq_daerah)) {
-            infaq_daerah = 0;
+        if (isNaN(dpp_ldii_jatim)) {
+            dpp_ldii_jatim = 0;
+        } 
+
+        if (isNaN(sepeda_motor)) {
+            sepeda_motor = 0;
+        }
+        
+        if (isNaN(thr)) {
+            thr = 0;
+        }
+
+        if (isNaN(jatah_dapur)) {
+            jatah_dapur = 0;
+        }
+
+        if (isNaN(nuansa)) {
+            nuansa = 0;
+        } 
+
+        if (isNaN(jatah_desa)) {
+            jatah_desa = 0;
         }
         
         if (isNaN(infaq_desa)) {
@@ -153,7 +181,8 @@
         }
         
         var totalAmount = infaq_kelompok + infaq_desa + infaq_daerah + dhuafa + beras_pondok + 
-            siar2_sdit + jimpitan + seperempat_ir+ ir + sodaqoh_daerah_desa_kelompok;
+            siar2_sdit + jimpitan + seperempat_ir+ ir + sodaqoh_daerah_desa_kelompok + dpp_ldii_jatim+  jatah_daerah + 
+            sepeda_motor + thr+jatah_dapur+nuansa + jatah_desa;
         console.log(totalAmount);
 
         totalAmount =parseInt( totalAmount ).toLocaleString();
