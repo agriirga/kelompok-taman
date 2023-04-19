@@ -88,7 +88,7 @@ class PersonalIrDataTable extends DataTable
 
         ->parameters([
             'buttons' => [],
-            'dom' => '<"row"<"col-sm-5"B>><"row"<"col-sm-12"tr>>',  
+            'dom' => '<"row"<"col-sm-5"B>><"row"<"col-sm-12"tr>><"row"<"col-sm-5"i><"col-sm-7"p>>',  
         ]);
     }
 

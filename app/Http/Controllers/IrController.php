@@ -209,6 +209,9 @@ class IrController extends Controller
             'jumlah_total' => $sum
         ]);
 
+         // Store a success message in the session
+        session()->flash('success', 'Form submitted successfully');
+
 
         Alert::success("Berhasil Menambahkan Data IR, Verfifikasi Pembayaran oleh KU")->persistent("Close");
         return redirect()->route('infaq_rutin.index');

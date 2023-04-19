@@ -34,6 +34,8 @@ class Kernel extends HttpKernel
             \Illuminate\View\Middleware\ShareErrorsFromSession::class,
             \App\Http\Middleware\VerifyCsrfToken::class,
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
+            
+          
         ],
 
         'api' => [
@@ -57,6 +59,9 @@ class Kernel extends HttpKernel
         'guest' => \App\Http\Middleware\RedirectIfAuthenticated::class,
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'isEmailVerified' => \Lunaweb\EmailVerification\Middleware\IsEmailVerified::class,
+        'revalidate' => \App\Http\Middleware\RevalidateBackHistory::class,
+
+        'prevent.form.resubmission' => \App\Http\Middleware\PreventFormResubmission::class,
         
     ];
 }

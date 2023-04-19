@@ -36,13 +36,8 @@
 @section('scripts')
     <script>
 
-//         // const hidden_ir = document.getElementById('ir');
-//         $('#ir').change(function(){
-//   //fire your ajax call  
-//   alert('GANTI');
-// });
-
-        
+       
+            
         
         function getCurrency(value) {
             // console.clear();

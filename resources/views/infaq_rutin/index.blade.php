@@ -42,4 +42,19 @@
 
 @section('scripts')
     {!! $dataTable->scripts() !!}
+
+    <script>
+        if (window.history.replaceState) {
+            window.history.replaceState(null, null, window.location.href);
+        }
+
+
+        if ('{{ session('success') }}' !== '') {
+            console.log('Form submitted successfully');
+
+            if ( window.history.replaceState ) {
+                window.history.replaceState( null, null, window.location.href );
+            }
+        }
+    </script>
 @endsection

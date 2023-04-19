@@ -66,4 +66,11 @@ class LoginController extends Controller
         ]);
     }
 
+    public function getLogout()
+    {
+        $this->auth->logout();
+
+        return redirect(\URL::previous());
+    }
+
 }
