@@ -8,6 +8,7 @@ use App\DataTables\PersonalIrDataTable;
 use Carbon\Carbon;
 use App\tInfaqRutin;
 use App\tIrDetail;
+use App\JatahJamaahTaman;
 
 use Auth;
 use Alert;
@@ -36,11 +37,13 @@ class IrController extends Controller
 
         $tahun = [$yearNow-1 => $yearNow-1, $yearNow => $yearNow];
 
+        $jatah = JatahJamaahTaman::where('user_id', Auth()->user()->email)->first();
+        // dd($jatah);
         // $bulan = array('Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 
         //     'Agustus', 'September', 'Oktober', 'November', 'December');
 
         
-        return view('infaq_rutin.create')->with(compact('tahun'));
+        return view('infaq_rutin.create')->with(compact('tahun','jatah'));
     }
 
     /**
@@ -70,9 +73,9 @@ class IrController extends Controller
             'dpp_ldii_jatim' => 'required|regex:^[1-9][0-9]+^|not_in:0',     
             'jatah_daerah' => 'required|regex:^[1-9][0-9]+^|not_in:0',     
             'sepeda_motor' => 'required|regex:^[1-9][0-9]+^|not_in:0',     
-            'thr' => 'required|regex:^[1-9][0-9]+^|not_in:0',     
+            // 'thr' => 'required|regex:^[1-9][0-9]+^|not_in:0',     
             'jatah_dapur' => 'required|regex:^[1-9][0-9]+^|not_in:0',     
-            'nuansa' => 'required|regex:^[1-9][0-9]+^|not_in:0',     
+            // 'nuansa' => 'required|regex:^[1-9][0-9]+^|not_in:0',     
             'jatah_desa' => 'required|regex:^[1-9][0-9]+^|not_in:0',     
 
         ]);
@@ -175,12 +178,12 @@ class IrController extends Controller
             'jumlah' => $request->sepeda_motor
         ]);
 
-        // THR
-        $ir_detail_thr = tIrDetail::create([
-            'ir_id' => $ir_header->id,
-            'nama_komponen' => 'THR',
-            'jumlah' => $request->thr
-        ]);
+        // // THR
+        // $ir_detail_thr = tIrDetail::create([
+        //     'ir_id' => $ir_header->id,
+        //     'nama_komponen' => 'THR',
+        //     'jumlah' => $request->thr
+        // ]);
 
         // JATAH DAPUR
         $ir_detail_jatah_dapur = tIrDetail::create([
@@ -189,12 +192,12 @@ class IrController extends Controller
             'jumlah' => $request->jatah_dapur
         ]);
 
-        // NUANSA
-        $ir_detail_nuansa = tIrDetail::create([
-            'ir_id' => $ir_header->id,
-            'nama_komponen' => 'NUANSA',
-            'jumlah' => $request->nuansa
-        ]);
+        // // NUANSA
+        // $ir_detail_nuansa = tIrDetail::create([
+        //     'ir_id' => $ir_header->id,
+        //     'nama_komponen' => 'NUANSA',
+        //     'jumlah' => $request->nuansa
+        // ]);
         
         // JATAH DESA
         $ir_detail_jatah_desa = tIrDetail::create([
