@@ -7,6 +7,5 @@ use Illuminate\Database\Eloquent\Model;
 class Korelasi extends Model
 {
     protected $table = 'korelasi';
-    protected $guarded = [''];
-
+    protected $guarded = [];
 }

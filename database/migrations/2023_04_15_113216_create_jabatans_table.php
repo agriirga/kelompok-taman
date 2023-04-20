@@ -17,6 +17,8 @@ class CreateJabatansTable extends Migration
             $table->increments('kode_jabatan');
             $table->string('name',150);
             $table->integer('level')->length(11)->nullable(); 
+            $table->integer('is_top_head')->nullable();
+            $table->string('report_to')->nullable();
             $table->integer('kode_divisi'); 
             $table->tinyInteger('status')->default(1); 
             $table->integer('is_specialist')->nullable();

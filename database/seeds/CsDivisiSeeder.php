@@ -33,7 +33,6 @@ class CsDivisiSeeder extends Seeder
                     'jenis' => $row->type == 'CORE' ? 1 : 2,
                     'keterangan' => $row->nama_divisi,
                     'status' => 1
-
                 ]);
 
                 echo 'NEW : ' . $divisi . PHP_EOL;

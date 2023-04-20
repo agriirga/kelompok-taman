@@ -36,6 +36,8 @@ class CsJabatanSeeder extends Seeder
                 $jabatan = Jabatan::create([
                     'name' => strtoupper($row->jabatan),
                     'kode_divisi' => $row->divisi,
+                    'report_to' => $row->report_to,
+                    'is_top_head'=> $row->is_div_head,
                     'is_specialist' => $row->is_specialist,
                     'kualifikasi' => $clean_kualifikasi
                 ]);
