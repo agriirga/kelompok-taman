@@ -23,7 +23,19 @@ class IrController extends Controller
     public function index(PersonalIrDataTable $dataTable)
     {
         return $dataTable->render('infaq_rutin.index');
-        // return view('infaq_rutin.index2');
+    }
+
+    public function index_mobile(){
+        $data = tInfaqRutin::with('month','status')
+            // ->where('user_id',Auth::id())
+            ->where('tahun',2023)
+            ->take(12)
+            ->get();
+    
+        // dd($data);
+
+       return view('infaq_rutin.index_mobile')->with(compact('data'));
+    
     }
 
     /**
@@ -228,7 +240,7 @@ class IrController extends Controller
      */
     public function show($id)
     {
-        //
+        dd('SHOW ' . $id);
     }
 
     /**
@@ -239,7 +251,12 @@ class IrController extends Controller
      */
     public function edit($id)
     {
-        //
+        dd('EDIT ' . $id);
+    }
+
+    public function editDelete($id)
+    {
+        dd('EDIT DELETE ' . $id);
     }
 
     /**
@@ -262,6 +279,6 @@ class IrController extends Controller
      */
     public function destroy($id)
     {
-        //
+        dd('DELETES' . $id);
     }
 }

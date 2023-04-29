@@ -41,6 +41,14 @@
 @endsection
 
 @section('scripts')
+    <script>
+        // Check if the user is on a mobile device
+        if (window.innerWidth < 768) {
+            // Redirect to the mobile version of your website
+            window.location = "{{ route('infaq_rutin.index_mobile') }}";;
+        }
+    </script>
+    
     {!! $dataTable->scripts() !!}
 
     <script>
@@ -56,5 +64,7 @@
                 window.history.replaceState( null, null, window.location.href );
             }
         }
+
+
     </script>
 @endsection
