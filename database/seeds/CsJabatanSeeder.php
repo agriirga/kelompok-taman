@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Seeder;
 use App\Jabatan;
+
 class CsJabatanSeeder extends Seeder
 {
     /**
@@ -15,6 +16,7 @@ class CsJabatanSeeder extends Seeder
             //options
         })->get();
         
+
         $i= 0;
 
         foreach($rows as $row)
@@ -45,6 +47,8 @@ class CsJabatanSeeder extends Seeder
                 echo 'NEW:' . $jabatan.PHP_EOL;
 
             }else{
+
+                dd($jabatan);
                 
                 echo 'OLD:' . $jabatan.PHP_EOL;
 
