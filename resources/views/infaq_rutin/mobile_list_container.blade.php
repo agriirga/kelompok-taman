@@ -71,7 +71,8 @@
             allowOutsideClick: true,
             closeOnConfirm: false
         }, function (result) {
-            window.location.href = '{{url('/infaq_rutin_edit_delete')}}/'+id;
+            if(result)
+                window.location.href = '{{url('/infaq_rutin_edit_delete')}}/'+id;
            
             
         });

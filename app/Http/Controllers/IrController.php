@@ -27,8 +27,8 @@ class IrController extends Controller
 
     public function index_mobile(){
         $data = tInfaqRutin::with('month','status')
-            // ->where('user_id',Auth::id())
-            ->where('tahun',2023)
+            ->where('user_id',Auth::id())
+            // ->where('tahun',2023)
             ->take(12)
             ->get();
     

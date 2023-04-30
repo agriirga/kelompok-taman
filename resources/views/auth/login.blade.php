@@ -30,7 +30,7 @@
     <div class="login-box">
         <br><br><br>
         <div class="logo">
-            <a href="{{ url('/') }}"><b>Kelompok Taman <br> Kota Madiun</b></a>
+            <a href="{{ url('/') }}"><b>Kelompok Taman<br> Madiun Kota</b></a>
             {{-- <small>Admin BootStrap Based - Material Design</small> --}}
         </div>
         <div class="card">

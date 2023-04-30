@@ -7720,13 +7720,23 @@ fieldset[disabled] .form-control {
 .dd3-content:hover {
   color: #2196F3; }
 
+  
+.stretch {
+  margin: auto;
+  height:100%;
+}
 /* Login Page ================================== */
 .login-page {
   /* background-color: rgb(0, 0, 0); */
-  background-image: url('../images/wp2625181.jpg');
-  background-repeat: repeat;
-  background-size: cover;
+  background-image: url('../images/masjid-bg1.jpg');
+  background-repeat: no-repeat;
+  background-size: contain;
   background-position: center;
+
+
+  
+  /* Full height */
+  height: 100%;
   /* padding-top: 200px; */
   /* background-size: 1200px 800px; */
   max-width: 360px;

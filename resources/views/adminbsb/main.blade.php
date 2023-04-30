@@ -219,8 +219,8 @@
                 closeOnConfirm: false
             }, function (result) {
                 
-                console.log(result);
-                document.getElementById('logout-form').submit();
+                if(result == true)
+                    document.getElementById('logout-form').submit();
             });
                             
         }
