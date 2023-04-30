@@ -134,59 +134,7 @@
                     </div>
     
                     <div class="body">
-                        <div class="list-container">
-                            @php
-                                // $items = ['Item 1', 'Item 2', 'Item 3', 'Item 4', 'Item 5', 'Item 6', 'Item 7', 'Item 8', 'Item 9', 'Item 10', 'Item 11', 'Item 12'];
-                                $items = $data;
-                                $perPage = 10;
-                                $page = isset($_GET['page']) ? $_GET['page'] : 1;
-                                $totalPages = ceil(count($items) / $perPage);
-                                $startIndex = ($page - 1) * $perPage;
-                                $endIndex = $startIndex + $perPage - 1;
-                            @endphp
-                            @for ($i = $startIndex; $i <= $endIndex; $i++)
-                                @if (isset($items[$i]))
-                                    
-                                    <div class="list-item">
-                                        <div>
-                                            <h2 class="list-item-title">{{ $items[$i]->month->nama_bulan .' - ' . $items[$i]->tahun}}</h2>
-                                            <p class="list-item-description">{{ number_format($items[$i]->jumlah_total , 0 , '.' , ',' ) }}</p>
-                                        </div>
-                                        <div class="list-item-buttons">
-                                            @if($items[$i]->status_id === 0)
-                                               <a href="{{ route('infaq_rutin.edit', $items[$i]->id) }}" class="btn btn-primary btn-sm"><i class="material-icons">mode_edit</i>
-                                               </a>
-            
-                                               <a href="{{ route('infaq_rutin.edit_delete', $items[$i]->id) }}" class="btn btn-danger btn-sm" style="margin-left: 10px;"><i class="material-icons">delete</i>
-                                               </a>
-                                 
-                                            @else
-                                                 <a href="{{ route('infaq_rutin.show', $items[$i]->id) }}" class="btn btn-info btn-sm"><i class="material-icons">visibility</i>
-                                                 </a>
-                                            @endif
-                                        </div>
-                                    </div>
-                                    
-
-                                 
-                                @endif
-                            @endfor
-                            <div class="pagination">
-                                @if ($page > 1)
-                                    <a href="?page={{ $page - 1 }}">Prev</a>
-                                @endif
-                                @for ($i = 1; $i <= $totalPages; $i++)
-                                    @if ($i == $page)
-                                        <span class="active">{{ $i }}</span>
-                                    @else
-                                        <a href="?page={{ $i }}">{{ $i }}</a>
-                                    @endif
-                                @endfor
-                                @if ($page < $totalPages)
-                                    <a href="?page={{ $page + 1 }}">Next</a>
-                                @endif
-                            </div>
-                        </div>
+                        @include('infaq_rutin.mobile_list_container')
                     </div>
 
                     <div class="fab-container">
