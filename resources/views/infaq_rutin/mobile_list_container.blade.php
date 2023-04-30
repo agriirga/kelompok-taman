@@ -19,8 +19,9 @@
                 <div class="list-item-buttons">
                     @if($items[$i]->status_id === 0)
                        
-                       <a href="{{ route('infaq_rutin.edit_delete', $items[$i]->id) }}" 
-                            onclick="return ('Apakah anda yakin akan menghapus {{$items[$i]->month->nama_bulan .' - ' . $items[$i]->tahun}} ?') "
+                       <a href="javascript:void(0);" 
+                            {{-- onclick="return ('Apakah anda yakin akan menghapus {{$items[$i]->month->nama_bulan .' - ' . $items[$i]->tahun}} ?') " --}}
+                            onclick="confirmDelete({{$items[$i]->id}})"
                             class="btn btn-danger btn-sm" style="margin-left: 10px;"><i class="material-icons">delete</i>
                        </a>
 
@@ -54,3 +55,29 @@
         @endif
     </div>
 </div>
+
+@section('scripts')
+<script>
+
+    function confirmDelete(id){
+               
+        swal({
+            title: "APAKAH ANDA YAKIN ?",
+            text: "ANDA TIDAK DAPAT MENGEMBALIKAN DRAFT INI"  ,
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#DD6B55",
+            confirmButtonText: "YA, HAPUS DRAFT INI !!",
+            allowOutsideClick: true,
+            closeOnConfirm: false
+        }, function (result) {
+            window.location.href = '{{url('/infaq_rutin_edit_delete')}}/'+id;
+           
+            
+        });
+                        
+    }
+
+
+</script>
+@endsection

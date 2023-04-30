@@ -227,8 +227,7 @@ class IrController extends Controller
          // Store a success message in the session
         session()->flash('success', 'Form submitted successfully');
 
-
-        Alert::success("Berhasil Menambahkan Data IR, Verfifikasi Pembayaran oleh KU")->persistent("Close");
+        Alert::success("Berhasil Menambahkan Data IR, Verifikasi Pembayaran oleh KU")->persistent("Close");
         return redirect()->route('infaq_rutin.index');
     }
 
@@ -256,7 +255,11 @@ class IrController extends Controller
 
     public function editDelete($id)
     {
-        dd('EDIT DELETE ' . $id);
+        $ir_header = tInfaqRutin::destroy($id);
+        // $ir_detail = tIrDetail::where('ir_id', $id)->get()->delete();
+
+        Alert::success("Berhasil Menghapus Draft IR")->persistent("Close");
+        return redirect()->back();
     }
 
     /**

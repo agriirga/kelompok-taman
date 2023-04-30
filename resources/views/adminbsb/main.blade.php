@@ -203,6 +203,31 @@
     {{-- <script src="/pathto/js/sweetalert.js"></script>
     @include('sweet::alert') --}}
 
+    
+
+    <script>
+
+        function confirmLogout(){
+                
+            swal({
+                title: "APAKAH ANDA INGIN LOGOUT ?",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#DD6B55",
+                confirmButtonText: "YA",
+                allowOutsideClick: true,
+                closeOnConfirm: false
+            }, function (result) {
+                
+                console.log(result);
+                document.getElementById('logout-form').submit();
+            });
+                            
+        }
+
+
+    </script>
+
     @yield('scripts')
 </body>
 
