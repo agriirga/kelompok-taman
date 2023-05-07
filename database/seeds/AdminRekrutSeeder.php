@@ -13,6 +13,7 @@ class AdminRekrutSeeder extends Seeder
      */
     public function run()
     {
+     
         $guestRole = Role::where('name','guest')->first();
 
            if(!$guestRole){

@@ -8,29 +8,16 @@ use App\DataTables\PersonalIrDataTable;
 use Carbon\Carbon;
 use App\tInfaqRutin;
 use App\tIrDetail;
+use App\tVerifikasiIr;
 use App\JatahJamaahTaman;
+use App\mBulan;
 
 use Auth;
 use Alert;
 
 class IrController extends Controller
 {
-    public function verifikasi(Request $request, $id)
-    {
-
-        $this->validate($request,[
-            'status' => 'required',
-        ]);
-
-        $ir = tInfaqRutin::findOrFail($id);
-        $ir->status_id = $request->status;
-        $ir->save();
-
-        Alert::success("Berhasil Melakukan Verifikasi Data IR")->persistent("Close");
-        return redirect()->route('infaq_rutin.index');
-
-    }
-
+    
 
 
     /**
@@ -62,14 +49,8 @@ class IrController extends Controller
     public function create()
     {
         $yearNow = Carbon::today()->year;
-
         $tahun = [$yearNow-1 => $yearNow-1, $yearNow => $yearNow];
-
         $jatah = JatahJamaahTaman::where('user_id', Auth()->user()->email)->first();
-        // dd($jatah);
-        // $bulan = array('Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 
-        //     'Agustus', 'September', 'Oktober', 'November', 'December');
-
         
         return view('infaq_rutin.create')->with(compact('tahun','jatah'));
     }
@@ -255,8 +236,14 @@ class IrController extends Controller
     public function show($id)
     {
         $ir = tInfaqRutin::with('user','month','detail','status')->findOrFail($id);
-    
-        return view('infaq_rutin.show')->with(compact('ir'));
+
+        $yearNow = Carbon::today()->year;
+        
+        $tahun = [$yearNow-1 => $yearNow-1, $yearNow => $yearNow];
+        $monthNow = Carbon::today()->month;
+
+        $bulan = mBulan::whereBetween('id', [$monthNow-1, $monthNow+1]); 
+        return view('infaq_rutin.show')->with(compact('ir','tahun','bulan'));
     }
 
     /**

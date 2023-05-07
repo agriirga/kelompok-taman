@@ -60,23 +60,40 @@
                     </a>
                 </li>
                    
+                @if(Auth::user()->hasRole('KU'))
+                    <li>
+                        <a href="javascript:void(0);" class="menu-toggle">
+                            <i class="material-icons">description</i>
+                            <span>IR</span>
+                        </a>
+                        <ul class="ml-menu">
+                            <li>
+                                <a href="{{ route('ku_verifikasi.index') }}">List IR</a>
+                            </li>
 
-                <li>
-                    <a href="javascript:void(0);" class="menu-toggle">
-                        <i class="material-icons">description</i>
-                        <span>IR</span>
-                    </a>
-                    <ul class="ml-menu">
-                        <li>
-                            <a href="{{ route('infaq_rutin.index') }}">Daftar IR Saya</a>
-                        </li>
+                            {{-- <li>
+                                <a href="{{ route('infaq_rutin.create') }}">Tambahkan IR Baru</a>
+                            </li> --}}
+                        </ul>
+                    </li>    
+                @else
+                    <li>
+                        <a href="javascript:void(0);" class="menu-toggle">
+                            <i class="material-icons">description</i>
+                            <span>IR</span>
+                        </a>
+                        <ul class="ml-menu">
+                            <li>
+                                <a href="{{ route('infaq_rutin.index') }}">Daftar IR Saya</a>
+                            </li>
 
-                        <li>
-                            <a href="{{ route('infaq_rutin.create') }}">Tambahkan IR Baru</a>
-                        </li>
-                    </ul>
-                </li>
-            
+                            <li>
+                                <a href="{{ route('infaq_rutin.create') }}">Tambahkan IR Baru</a>
+                            </li>
+                        </ul>
+                    </li>
+                @endif
+                
 
             </ul>
         </div>
