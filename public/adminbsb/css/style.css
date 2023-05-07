@@ -7728,9 +7728,9 @@ fieldset[disabled] .form-control {
 /* Login Page ================================== */
 .login-page {
   /* background-color: rgb(0, 0, 0); */
-  background-image: url('../images/masjid-bg1.jpg');
+  background-image: url('../images/mosque-bg3.jpeg');
   background-repeat: no-repeat;
-  background-size: contain;
+  background-size: cover;
   background-position: center;
 
 

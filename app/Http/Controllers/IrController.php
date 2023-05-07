@@ -15,6 +15,24 @@ use Alert;
 
 class IrController extends Controller
 {
+    public function verifikasi(Request $request, $id)
+    {
+
+        $this->validate($request,[
+            'status' => 'required',
+        ]);
+
+        $ir = tInfaqRutin::findOrFail($id);
+        $ir->status_id = $request->status;
+        $ir->save();
+
+        Alert::success("Berhasil Melakukan Verifikasi Data IR")->persistent("Close");
+        return redirect()->route('infaq_rutin.index');
+
+    }
+
+
+
     /**
      * Display a listing of the resource.
      *
@@ -32,8 +50,6 @@ class IrController extends Controller
             ->take(12)
             ->get();
     
-        // dd($data);
-
        return view('infaq_rutin.index_mobile')->with(compact('data'));
     
     }
@@ -66,7 +82,6 @@ class IrController extends Controller
      */
     public function store(Request $request)
     {
-        // dd($request);
         
         $this->validate($request,[
             'bulan' => 'required',
@@ -239,7 +254,9 @@ class IrController extends Controller
      */
     public function show($id)
     {
-        dd('SHOW ' . $id);
+        $ir = tInfaqRutin::with('user','month','detail','status')->findOrFail($id);
+    
+        return view('infaq_rutin.show')->with(compact('ir'));
     }
 
     /**
