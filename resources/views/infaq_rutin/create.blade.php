@@ -99,12 +99,10 @@
         var dhuafa = parseInt(document.getElementById("dhuafa").value);
         var beras_pondok = parseInt(document.getElementById("beras_pondok").value);
         var siar2_sdit = parseInt(document.getElementById("siar2_sdit").value);
-
         var jimpitan = parseInt(document.getElementById("jimpitan").value);
         var seperempat_ir = parseInt(document.getElementById("seperempat_ir").value);
         var ir = parseInt(document.getElementById("ir").value);
-        var sodaqoh_daerah_desa_kelompok = parseInt(document.getElementById("sodaqoh_daerah_desa_kelompok").value);
-
+        var sodaqoh_daerah_desa_kelompok = parseInt(document.getElementById("sodaqoh_kegiatan").value);
         var jatah_daerah = parseInt(document.getElementById("jatah_daerah").value);
         var dpp_ldii_jatim = parseInt(document.getElementById("dpp_ldii_jatim").value);
         
@@ -114,6 +112,11 @@
         // var nuansa = parseInt(document.getElementById("nuansa").value);
         var jatah_desa = parseInt(document.getElementById("jatah_desa").value);
 
+        var anak_yatim = parseInt(document.getElementById("anak_yatim").value);
+        var ppg = parseInt(document.getElementById("ppg").value);
+        var bata_merah = parseInt(document.getElementById("bata_merah").value);
+        var beras_pondok = parseInt(document.getElementById("beras_pondok").value);
+        
 
         if (isNaN(jatah_daerah)) {
             jatah_daerah = 0;
@@ -171,13 +174,31 @@
             ir = 0;
         }
 
+        if (isNaN(anak_yatim)) {
+            anak_yatim = 0;
+        }
+
+        if (isNaN(ppg)) {
+            ppg = 0;
+        }
+
+        if (isNaN(bata_merah)) {
+            bata_merah = 0;
+        }
+
+        if (isNaN(beras_pondok)) {
+            beras_pondok = 0;
+        }
+
+        
+
         if (isNaN(sodaqoh_daerah_desa_kelompok)) {
             sodaqoh_daerah_desa_kelompok = 0;
         }
         
-        var totalAmount = infaq_kelompok + infaq_desa + infaq_daerah + dhuafa + beras_pondok + 
+        var totalAmount = infaq_kelompok + infaq_desa + infaq_daerah + dhuafa  + 
             siar2_sdit + jimpitan + seperempat_ir+ ir + sodaqoh_daerah_desa_kelompok + dpp_ldii_jatim+  jatah_daerah + 
-            sepeda_motor +jatah_dapur + jatah_desa;
+            sepeda_motor +jatah_dapur + jatah_desa + anak_yatim + ppg + bata_merah + beras_pondok;
         console.log(totalAmount);
 
         totalAmount =parseInt( totalAmount ).toLocaleString();

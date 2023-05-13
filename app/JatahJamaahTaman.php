@@ -33,4 +33,34 @@ class JatahJamaahTaman extends Model
     {
         return number_format($value,0,",",".");
     }
+
+    public function getNilaiAnakYatimAttribute($value)
+    {
+        return number_format($value,0,",",".");
+    }
+
+    public function getNilaiDhuafaAttribute($value)
+    {
+        return number_format($value,0,",",".");
+    }
+
+    public function getNilaiPpgAttribute($value)
+    {
+        return number_format($value,0,",",".");
+    }
+
+    public function getNilaiBataMerahAttribute($value)
+    {
+        return number_format($value,0,",",".");
+    }
+
+    public function getNilaiBerasPondokAttribute($value)
+    {
+        return number_format($value,0,",",".");
+    }
+
+    public function getNilaiSodaqohKegiatanAttribute($value)
+    {
+        return number_format($value,0,",",".");
+    }
 }

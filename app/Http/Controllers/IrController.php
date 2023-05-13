@@ -68,9 +68,13 @@ class IrController extends Controller
             'bulan' => 'required',
             'tahun' => 'required',
             'ir' => 'required|regex:^[1-9][0-9]+^|not_in:0',
+            
             'seperempat_ir' => 'required|regex:^[1-9][0-9]+^|not_in:0',
             'jimpitan' => 'required|regex:^[1-9][0-9]+^|not_in:0',
             'siar2_sdit' => 'required|regex:^[1-9][0-9]+^|not_in:0',
+            'ppg' => 'required|regex:^[1-9][0-9]+^|not_in:0',
+            'bata_merah' => 'required|regex:^[1-9][0-9]+^|not_in:0',
+            'anak_yatim' => 'required|regex:^[1-9][0-9]+^|not_in:0',
             'beras_pondok' => 'required|regex:^[1-9][0-9]+^|not_in:0',
             'sodaqoh_daerah_desa_kelompok' => 'required|regex:^[1-9][0-9]+^|not_in:0',
             'dhuafa' => 'required|regex:^[1-9][0-9]+^|not_in:0',
@@ -142,6 +146,27 @@ class IrController extends Controller
             'ir_id' => $ir_header->id,
             'nama_komponen' => 'DHUAFA',
             'jumlah' => $request->dhuafa
+        ]);
+
+        // PPG
+        $ir_detail_ppg = tIrDetail::create([
+            'ir_id' => $ir_header->id,
+            'nama_komponen' => 'PPG',
+            'jumlah' => $request->ppg
+        ]);
+
+        // BATA MERAH
+        $ir_detail_bata_merah = tIrDetail::create([
+            'ir_id' => $ir_header->id,
+            'nama_komponen' => 'BATA MERAH',
+            'jumlah' => $request->bata_merah
+        ]);
+
+        // ANAK YATIM
+        $ir_detail_anak_yatim = tIrDetail::create([
+            'ir_id' => $ir_header->id,
+            'nama_komponen' => 'ANAK YATIM',
+            'jumlah' => $request->anak_yatim
         ]);
 
         // INFAQ DAERAH
