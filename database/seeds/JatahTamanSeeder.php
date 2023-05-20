@@ -22,51 +22,47 @@ class JatahTamanSeeder extends Seeder
         $i= 0;
         foreach($rows as $row)
         {
-            $user = User::where('email', $row->user_id)->first();
+            $user = User::where('email', $row->username)->first();
             
             if(!$user)
                 break;
 
 
             $user->update([
-                'name' => $row->nama
+                'name' => $row->nama,
+                'email' => $row->username,
+                'password' => bcrypt('taman')
             ]);
             $user_id = intval($row->user_id);
             // dd($user_id);
-            $jatah = JatahJamaahTaman::where('user_id', $user_id)->first();
+            $jatah = JatahJamaahTaman::where('user_id', $user->id)->first();
 
             // dd($jatah);
             if(!$jatah){
 
                $jatah = JatahJamaahTaman::create([
-                    'user_id' => $row->user_id,
-                    'nilai_anak_yatim' => $row->anak_yatim,
+                    'user_id' => $user->id,
+                    'nilai_organisasi' => $row->organisasi,
                     'nilai_dhuafa' => $row->dhuafa,
-                    'nilai_ppg' => $row->ppg,
+                    'nilai_pembinaan_generus' => $row->pembinaan_generus,
                     'nilai_bata_merah' => $row->bata_merah,
                     'nilai_beras_pondok' => $row->beras_pondok,
                     'nilai_sodaqoh_kegiatan'=> $row->sodaqoh_kegiatan,
-                    'nilai_jatah_daerah' => $row->daerah,
-                    'nilai_dpd_ldii_jatim' => $row->dpd_ldii_jatim,
-                    'nilai_sepeda_motor' => $row->sepeda_motor,
-                    'nilai_jatah_desa' => $row->jatah_desa,
-                    'nilai_jatah_dapur' => $row->jatah_dapur     
+                    'nilai_peramutan_masjid' => $row->peramutan_masjid,
+                    'nilai_ckm' => $row->ckm     
                 ]);
             }
             else{
                 $jatah->update([
-                    // 'user_id' => $row->user_id,
-                    'nilai_anak_yatim' => $row->anak_yatim,
+                    'user_id' => $user->id,
+                    'nilai_organisasi' => $row->organisasi,
                     'nilai_dhuafa' => $row->dhuafa,
-                    'nilai_ppg' => $row->ppg,
+                    'nilai_pembinaan_generus' => $row->pembinaan_generus,
                     'nilai_bata_merah' => $row->bata_merah,
                     'nilai_beras_pondok' => $row->beras_pondok,
                     'nilai_sodaqoh_kegiatan'=> $row->sodaqoh_kegiatan,
-                    'nilai_jatah_daerah' => $row->daerah,
-                    'nilai_dpd_ldii_jatim' => $row->dpd_ldii_jatim,
-                    'nilai_sepeda_motor' => $row->sepeda_motor,
-                    'nilai_jatah_desa' => $row->jatah_desa,
-                    'nilai_jatah_dapur' => $row->jatah_dapur
+                    'nilai_peramutan_masjid' => $row->peramutan_masjid,
+                    'nilai_ckm' => $row->ckm     
                 ]);
             }
 

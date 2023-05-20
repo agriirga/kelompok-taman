@@ -9,32 +9,19 @@ class JatahJamaahTaman extends Model
     protected $table = 'jatah_jm';
     protected $guarded = [];
 
-    public function getNilaiJatahDapurAttribute($value)
+    public function getNilaiCkmAttribute($value)
     {
         return number_format($value,0,",",".");
     }
 
-    public function getNilaiJatahDesaAttribute($value)
+    // nilai_sodaqoh_kegiatan
+    public function getNilaiSodaqohKegiatanAttribute($value)
     {
         return number_format($value,0,",",".");
     }
 
-    public function getNilaiJatahDaerahAttribute($value)
-    {
-        return number_format($value,0,",",".");
-    }
-
-    public function getNilaiDpdLdiiJatimAttribute($value)
-    {
-        return number_format($value,0,",",".");
-    }
-
-    public function getNilaiSepedaMotorAttribute($value)
-    {
-        return number_format($value,0,",",".");
-    }
-
-    public function getNilaiAnakYatimAttribute($value)
+    // nilai_sodaqoh_kegiatan
+    public function getNilaiPeramutanMasjidAttribute($value)
     {
         return number_format($value,0,",",".");
     }
@@ -44,7 +31,7 @@ class JatahJamaahTaman extends Model
         return number_format($value,0,",",".");
     }
 
-    public function getNilaiPpgAttribute($value)
+    public function getNilaiPembinaanGenerusAttribute($value)
     {
         return number_format($value,0,",",".");
     }
@@ -59,7 +46,7 @@ class JatahJamaahTaman extends Model
         return number_format($value,0,",",".");
     }
 
-    public function getNilaiSodaqohKegiatanAttribute($value)
+    public function getNilaiOrganisasiAttribute($value)
     {
         return number_format($value,0,",",".");
     }

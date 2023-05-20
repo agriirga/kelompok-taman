@@ -30,7 +30,7 @@
         </div>
     </div>
 
-    <div class="col-sm-3">
+    <div class="col-sm-4">
         <div class="form-group form-float{{ $errors->has('ir') ? 'has-error': '' }} ">
             {!! Form::label('ir', 'IR (%) ', ['class'=>'form-label']) !!}
             <div class="form-line">
@@ -42,7 +42,7 @@
         </div>
     </div>
 
-    <div class="col-sm-3">
+    <div class="col-sm-4">
         <div class="form-group form-float{{ $errors->has('seperempat_ir') ? 'has-error': '' }} ">
             {!! Form::label('seperempat_ir', '1/4 % Pemb. Masjid Daerah', ['class'=>'form-label']) !!}
             <div class="form-line">
@@ -53,7 +53,7 @@
         </div>
     </div>
 
-    <div class="col-sm-3">
+    <div class="col-sm-4">
         <div class="form-group form-float{{ $errors->has('jimpitan') ? 'has-error': '' }} ">
             {!! Form::label('jimpitan', 'Jimpitan', ['class'=>'form-label']) !!}
             <div class="form-line">
@@ -64,7 +64,7 @@
         </div>
     </div>
 
-    <div class="col-sm-3">
+    <div class="col-sm-4">
         <div class="form-group form-float{{ $errors->has('siar2_sdit') ? 'has-error': '' }} ">
             {!! Form::label('siar2_sdit', 'Siar-Siar SDIT', ['class'=>'form-label']) !!}
             <div class="form-line">
@@ -76,23 +76,23 @@
         </div>
     </div>
 
-    <div class="col-sm-3">
-        <div class="form-group form-float{{ $errors->has('anak_yatim') ? 'has-error': '' }} ">
-            @if($jatah->nilai_anak_yatim)
-                {!! Form::label('anak_yatim', 'Anak Yatim (' .  $jatah->nilai_anak_yatim .')', ['class'=>'form-label']) !!}
+    <div class="col-sm-4">
+        <div class="form-group form-float{{ $errors->has('organisasi') ? 'has-error': '' }} ">
+            @if($jatah->nilai_organisasi)
+                {!! Form::label('organisasi', 'Organisasi (' .  $jatah->nilai_organisasi .')', ['class'=>'form-label']) !!}
             @else
-                {!! Form::label('anak_yatim', 'Anak Yatim ', ['class'=>'form-label']) !!}
+                {!! Form::label('organisasi', 'Organisasi ', ['class'=>'form-label']) !!}
             
             @endif
             <div class="form-line">
-                {!! Form::text('display_anak_yatim', null, ['class'=>'form-control','oninput' => 'getChange(this)']) !!} 
-                {!! Form::hidden('anak_yatim', 0, ['class'=>'form-control','onchange' => 'calculateSum()']) !!} 
+                {!! Form::text('display_organisasi', null, ['class'=>'form-control','oninput' => 'getChange(this)']) !!} 
+                {!! Form::hidden('organisasi', 0, ['class'=>'form-control','onchange' => 'calculateSum()']) !!} 
             </div>
-            {!! $errors->first('anak_yatim', '<p class="error">:message</p>') !!}
+            {!! $errors->first('organisasi', '<p class="error">:message</p>') !!}
         </div>
     </div>
 
-    <div class="col-sm-3">
+    <div class="col-sm-4">
         <div class="form-group form-float{{ $errors->has('dhuafa') ? 'has-error': '' }} ">
             @if($jatah->nilai_dhuafa)
                 {!! Form::label('dhuafa', 'Dhuafa (' .  $jatah->nilai_dhuafa .')', ['class'=>'form-label']) !!}
@@ -109,24 +109,24 @@
         </div>
     </div>
 
-    <div class="col-sm-3">
-        <div class="form-group form-float{{ $errors->has('ppg') ? 'has-error': '' }} ">
-            @if($jatah->nilai_ppg)
-                {!! Form::label('ppg', 'PPG (' .  $jatah->nilai_ppg .')', ['class'=>'form-label']) !!}
+    <div class="col-sm-4">
+        <div class="form-group form-float{{ $errors->has('pembinaan_generus') ? 'has-error': '' }} ">
+            @if($jatah->nilai_pembinaan_generus)
+                {!! Form::label('pembinaan_generus', 'Pembinaan Generus (' .  $jatah->nilai_pembinaan_generus .')', ['class'=>'form-label']) !!}
             @else
-                {!! Form::label('ppg', 'PPG', ['class'=>'form-label']) !!}
+                {!! Form::label('pembinaan_generus', 'Pembinaan Generus', ['class'=>'form-label']) !!}
             @endif
 
             <div class="form-line">
-                {!! Form::text('display_ppg', null, ['class'=>'form-control','oninput' => 'getChange(this)']) !!} 
+                {!! Form::text('display_pembinaan_generus', null, ['class'=>'form-control','oninput' => 'getChange(this)']) !!} 
                
-                {!! Form::hidden('ppg', 0, ['class'=>'form-control','onchange' => 'calculateSum()']) !!} 
+                {!! Form::hidden('pembinaan_generus', 0, ['class'=>'form-control','onchange' => 'calculateSum()']) !!} 
             </div>
-            {!! $errors->first('ppg', '<p class="error">:message</p>') !!}
+            {!! $errors->first('pembinaan_generus', '<p class="error">:message</p>') !!}
         </div>
     </div>
 
-    <div class="col-sm-3">
+    <div class="col-sm-4">
         <div class="form-group form-float{{ $errors->has('bata_merah') ? 'has-error': '' }} ">
             @if($jatah->nilai_bata_merah)
                 {!! Form::label('bata_merah', 'Bata Merah (' .$jatah->nilai_bata_merah .')', ['class'=>'form-label']) !!}
@@ -143,7 +143,7 @@
         </div>
     </div>
 
-    <div class="col-sm-3">
+    <div class="col-sm-4">
         <div class="form-group form-float{{ $errors->has('beras_pondok') ? 'has-error': '' }} ">
             @if($jatah->nilai_beras_pondok)
                 {!! Form::label('beras_pondok', 'Beras Pondok (' .  $jatah->nilai_beras_pondok .')', ['class'=>'form-label']) !!}
@@ -159,24 +159,57 @@
         </div>
     </div>
 
-    <div class="col-sm-3">
-        <div class="form-group form-float{{ $errors->has('sodaqoh_daerah_desa_kelompok') ? 'has-error': '' }} ">
-            @if($jatah->nilai_beras_pondok)
-                {!! Form::label('sodaqoh_daerah_desa_kelompok', 'Sodaqoh Kegiatan (' .  $jatah->nilai_sodaqoh_kegiatan .')', ['class'=>'form-label']) !!}
+    <div class="col-sm-4">
+        <div class="form-group form-float{{ $errors->has('sodaqoh_kegiatan') ? 'has-error': '' }} ">
+            @if($jatah->nilai_sodaqoh_kegiatan)
+                {!! Form::label('sodaqoh_kegiatan', 'Sodaqoh Kegiatan (' .  $jatah->nilai_sodaqoh_kegiatan .')', ['class'=>'form-label']) !!}
             @else
-                {!! Form::label('sodaqoh_daerah_desa_kelompok', 'Sodaqoh Kegiatan', ['class'=>'form-label']) !!}
+                {!! Form::label('sodaqoh_kegiatan', 'Sodaqoh Kegiatan', ['class'=>'form-label']) !!}
             
             @endif
             <div class="form-line">
-                {!! Form::text('display_sodaqoh_daerah_desa_kelompok', null, ['class'=>'form-control','oninput' => 'getChange(this)']) !!} 
+                {!! Form::text('display_sodaqoh_kegiatan', null, ['class'=>'form-control','oninput' => 'getChange(this)']) !!} 
                
-                {!! Form::hidden('sodaqoh_daerah_desa_kelompok', 0, ['class'=>'form-control','onchange' => 'calculateSum()']) !!} 
+                {!! Form::hidden('sodaqoh_kegiatan', 0, ['class'=>'form-control','onchange' => 'calculateSum()']) !!} 
             </div>
-            {!! $errors->first('sodaqoh_daerah_desa_kelompok', '<p class="error">:message</p>') !!}
+            {!! $errors->first('sodaqoh_kegiatan', '<p class="error">:message</p>') !!}
         </div>
     </div>
 
-    <div class="col-sm-3">
+    <div class="col-sm-4">
+        <div class="form-group form-float{{ $errors->has('ckm') ? 'has-error': '' }} ">
+            @if($jatah->nilai_ckm)
+                {!! Form::label('ckm', 'CKM (' .  $jatah->nilai_ckm .')', ['class'=>'form-label']) !!}
+            @else
+                {!! Form::label('ckm', 'CKM ', ['class'=>'form-label']) !!}
+            @endif
+            
+            <div class="form-line">
+                {!! Form::text('display_ckm', null, ['class'=>'form-control','oninput' => 'getChange(this)']) !!} 
+                {!! Form::hidden('ckm', 0, ['class'=>'form-control','onchange' => 'calculateSum()']) !!} 
+            </div>
+            {!! $errors->first('ckm', '<p class="error">:message</p>') !!}
+        </div>
+    </div>
+
+    <div class="col-sm-4">
+        <div class="form-group form-float{{ $errors->has('peramutan_masjid') ? 'has-error': '' }} ">
+            @if($jatah->nilai_peramutan_masjid)
+                {!! Form::label('peramutan_masjid', 'Peramutan Masjid (' .  $jatah->nilai_peramutan_masjid .')', ['class'=>'form-label']) !!}
+            @else
+                {!! Form::label('peramutan_masjid', 'Peramutan Masjid ', ['class'=>'form-label']) !!}
+            @endif
+            
+            <div class="form-line">
+                {!! Form::text('display_peramutan_masjid', null, ['class'=>'form-control','oninput' => 'getChange(this)']) !!} 
+                {!! Form::hidden('peramutan_masjid', 0, ['class'=>'form-control','onchange' => 'calculateSum()']) !!} 
+            </div>
+            {!! $errors->first('peramutan_masjid', '<p class="error">:message</p>') !!}
+        </div>
+    </div>
+
+    
+    <div class="col-sm-4">
         <div class="form-group form-float{{ $errors->has('infaq_daerah') ? 'has-error': '' }} ">
             {!! Form::label('infaq_daerah', 'Infaq Daerah', ['class'=>'form-label']) !!}
             <div class="form-line">
@@ -187,7 +220,7 @@
         </div>
     </div>
 
-    <div class="col-sm-3">
+    <div class="col-sm-4">
         <div class="form-group form-float{{ $errors->has('infaq_desa') ? 'has-error': '' }} ">
             {!! Form::label('infaq_desa', 'Infaq Desa' , ['class'=>'form-label']) !!}
             <div class="form-line">
@@ -198,121 +231,55 @@
         </div>
     </div>
 
-    <div class="col-sm-3">
-        <div class="form-group form-float{{ $errors->has('infaq_kelompok') ? 'has-error': '' }} ">
-            {!! Form::label('infaq_kelompok', 'Infaq Kelompok', ['class'=>'form-label']) !!}
-            <div class="form-line">
-                {!! Form::text('display_infaq_kelompok', null, ['class'=>'form-control','oninput' => 'getChange(this)']) !!} 
-                {!! Form::hidden('infaq_kelompok', 0, ['class'=>'form-control','onchange' => 'calculateSum()']) !!} 
-            </div>
-            {!! $errors->first('infaq_kelompok', '<p class="error">:message</p>') !!}
-        </div>
-    </div>
-
-
-    <div class="col-sm-3">
-        <div class="form-group form-float{{ $errors->has('jatah_daerah') ? 'has-error': '' }} ">
-            @if($jatah->nilai_jatah_daerah)
-                {!! Form::label('jatah_daerah', 'Jatah Daerah (' .  $jatah->nilai_jatah_daerah .')', ['class'=>'form-label']) !!}
-            @else
-                {!! Form::label('jatah_daerah', 'Jatah Daerah ', ['class'=>'form-label']) !!}
-            @endif
-
-            <div class="form-line">
-                {!! Form::text('display_jatah_daerah', null, ['class'=>'form-control','oninput' => 'getChange(this)']) !!} 
-                {!! Form::hidden('jatah_daerah', 0, ['class'=>'form-control','onchange' => 'calculateSum()']) !!} 
-            </div>
-            {!! $errors->first('jatah_daerah', '<p class="error">:message</p>') !!}
-        </div>
-    </div>
-
-    <div class="col-sm-3">
-        <div class="form-group form-float{{ $errors->has('dpp_ldii_jatim') ? 'has-error': '' }} ">
-            @if($jatah->nilai_dpd_ldii_jatim)
-                {!! Form::label('dpp_ldii_jatim', 'DPP LDII Jatim (' .   $jatah->nilai_dpd_ldii_jatim .')', ['class'=>'form-label']) !!}
-            @else
-                {!! Form::label('dpp_ldii_jatim', 'DPP LDII Jatim', ['class'=>'form-label']) !!}
-            @endif
-
-            <div class="form-line">
-                {!! Form::text('display_dpp_ldii_jatim', null, ['class'=>'form-control','oninput' => 'getChange(this)']) !!} 
-                {!! Form::hidden('dpp_ldii_jatim', 0, ['class'=>'form-control','onchange' => 'calculateSum()']) !!} 
-            </div>
-            {!! $errors->first('dpp_ldii_jatim', '<p class="error">:message</p>') !!}
-        </div>
-    </div>
-
-    <div class="col-sm-3">
-        <div class="form-group form-float{{ $errors->has('sepeda_motor') ? 'has-error': '' }} ">
-            @if($jatah->nilai_sepeda_motor)
-                {!! Form::label('sepeda_motor', 'Sepeda Motor ('.  $jatah->nilai_sepeda_motor .')', ['class'=>'form-label']) !!}
-            @else
-                {!! Form::label('sepeda_motor', 'Sepeda Motor', ['class'=>'form-label']) !!}
-            @endif
-
-            <div class="form-line">
-                {!! Form::text('display_sepeda_motor', null, ['class'=>'form-control','oninput' => 'getChange(this)']) !!} 
-                {!! Form::hidden('sepeda_motor', 0, ['class'=>'form-control','onchange' => 'calculateSum()']) !!} 
-            </div>
-            {!! $errors->first('sepeda_motor', '<p class="error">:message</p>') !!}
-        </div>
-    </div>
-
-    <div class="col-sm-3">
-        <div class="form-group form-float{{ $errors->has('jatah_desa') ? 'has-error': '' }} ">
-            @if($jatah->nilai_jatah_desa)
-                {!! Form::label('jatah_desa', 'Jatah Desa ('.  $jatah->nilai_jatah_desa .')', ['class'=>'form-label']) !!}
-            @else
-                {!! Form::label('sepeda_motor', 'Jatah Desa', ['class'=>'form-label']) !!}
-            @endif
-
-            <div class="form-line">
-                {!! Form::text('display_jatah_desa', null, ['class'=>'form-control','oninput' => 'getChange(this)']) !!} 
-                {!! Form::hidden('jatah_desa', 0, ['class'=>'form-control','onchange' => 'calculateSum()']) !!} 
-            </div>
-            {!! $errors->first('jatah_desa', '<p class="error">:message</p>') !!}
-        </div>
-    </div>
-
-    <!-- <div class="col-sm-3">
-        <div class="form-group form-float{{ $errors->has('thr') ? 'has-error': '' }} ">
-            {!! Form::label('thr', 'THR', ['class'=>'form-label']) !!}
-            <div class="form-line">
-                {!! Form::text('display_thr', null, ['class'=>'form-control','oninput' => 'getChange(this)']) !!} 
-                {!! Form::hidden('thr', 0, ['class'=>'form-control','onchange' => 'calculateSum()']) !!} 
-            </div>
-            {!! $errors->first('thr', '<p class="error">:message</p>') !!}
-        </div>
-    </div> -->
-
-    <div class="col-sm-3">
-        <div class="form-group form-float{{ $errors->has('jatah_dapur') ? 'has-error': '' }} ">
-            @if($jatah->nilai_jatah_dapur)
-                {!! Form::label('jatah_dapur', 'Jatah Dapur & CKM (' .  $jatah->nilai_jatah_dapur .')', ['class'=>'form-label']) !!}
-            @else
-                {!! Form::label('jatah_dapur', 'Jatah Dapur & CKM ', ['class'=>'form-label']) !!}
-            @endif
+    <div class="col-sm-4">
+        <div class="form-group form-float{{ $errors->has('jariyah_daerah') ? 'has-error': '' }} ">
+            
+            {!! Form::label('jariyah_daerah', 'Jariyah Daerah ', ['class'=>'form-label']) !!}
             
             <div class="form-line">
-                {!! Form::text('display_jatah_dapur', null, ['class'=>'form-control','oninput' => 'getChange(this)']) !!} 
-                {!! Form::hidden('jatah_dapur', 0, ['class'=>'form-control','onchange' => 'calculateSum()']) !!} 
+                {!! Form::text('display_jariyah_daerah', null, ['class'=>'form-control','oninput' => 'getChange(this)']) !!} 
+                {!! Form::hidden('jariyah_daerah', 0, ['class'=>'form-control','onchange' => 'calculateSum()']) !!} 
             </div>
-            {!! $errors->first('jatah_dapur', '<p class="error">:message</p>') !!}
+            {!! $errors->first('jariyah_daerah', '<p class="error">:message</p>') !!}
         </div>
     </div>
 
-    <!-- <div class="col-sm-3">
-        <div class="form-group form-float{{ $errors->has('nuansa') ? 'has-error': '' }} ">
-            {!! Form::label('nuansa', 'Nuansa', ['class'=>'form-label']) !!}
+    <div class="col-sm-4">
+        <div class="form-group form-float{{ $errors->has('jariyah_desa') ? 'has-error': '' }} ">
+            
+            {!! Form::label('jariyah_desa', 'Jariyah Desa ', ['class'=>'form-label']) !!}
+            
             <div class="form-line">
-                {!! Form::text('display_nuansa', null, ['class'=>'form-control','oninput' => 'getChange(this)']) !!} 
-                {!! Form::hidden('nuansa', 0, ['class'=>'form-control','onchange' => 'calculateSum()']) !!} 
+                {!! Form::text('display_jariyah_desa', null, ['class'=>'form-control','oninput' => 'getChange(this)']) !!} 
+                {!! Form::hidden('jariyah_desa', 0, ['class'=>'form-control','onchange' => 'calculateSum()']) !!} 
             </div>
-            {!! $errors->first('nuansa', '<p class="error">:message</p>') !!}
+            {!! $errors->first('jariyah_desa', '<p class="error">:message</p>') !!}
         </div>
-    </div> -->
+    </div>
 
-    <div class="col-sm-3">
+    <div class="col-sm-4">
+        <div class="form-group form-float{{ $errors->has('jariyah_kelompok') ? 'has-error': '' }} ">
+            
+            {!! Form::label('jariyah_kelompok', 'Jariyah Kelompok ', ['class'=>'form-label']) !!}
+            
+            <div class="form-line">
+                {!! Form::text('display_jariyah_kelompok', null, ['class'=>'form-control','oninput' => 'getChange(this)']) !!} 
+                {!! Form::hidden('jariyah_kelompok', 0, ['class'=>'form-control','onchange' => 'calculateSum()']) !!} 
+            </div>
+            {!! $errors->first('jariyah_kelompok', '<p class="error">:message</p>') !!}
+        </div>
+    </div>
+
+    
+    
+
+   
+
+    
+
+   
+
+    <div class="col-sm-4">
         <div class="form-group form-float{{ $errors->has('total_amount') ? 'has-error': '' }} ">
             {!! Form::label('total_amount', 'Jumlah Total', ['class'=>'form-label']) !!}
             <div class="form-line">
