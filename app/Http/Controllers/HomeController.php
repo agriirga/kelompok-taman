@@ -31,4 +31,6 @@ class HomeController extends Controller
         return redirect(route('infaq_rutin.index'));
         // return view('home');
     }
+
+    
 }

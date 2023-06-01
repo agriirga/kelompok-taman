@@ -10,6 +10,11 @@ use Alert;
 
 class WelcomeController extends Controller
 {
+    public function privacy()
+    {
+        return view('privacy_policy');
+    }
+
     public function index()
     {
         $faqs = tFaqQuestion::with('answers')->get();

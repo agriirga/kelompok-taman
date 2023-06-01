@@ -11,7 +11,8 @@
 |
 */
 
-
+Route::get('/privacy_policy', 'WelcomeController@privacy');
+    
 
 
 Auth::routes();
@@ -32,9 +33,9 @@ Route::group(['middleware' => ['web', 'auth', 'revalidate']],function(){
     
     Route::post('/infaq_rutin', 'IrController@store')->name('infaq_rutin.store')->middleware('prevent.form.resubmission');
     Route::get('/', 'HomeController@index')->name('home');
+    
     Route::get('/home', 'HomeController@index')->name('home');
 
     Route::resource('ku_verifikasi', 'KuController');
-    // Route::put('/ku_verifikasi/{id}' , 'IrController@verifikasi')->name('infaq_rutin.verifikasi')->middleware('prevent.form.resubmission');
     
 });
