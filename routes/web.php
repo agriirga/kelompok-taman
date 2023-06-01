@@ -25,6 +25,8 @@ Route::get('/admin', function()
 Route::group(['middleware' => ['web', 'auth', 'revalidate']],function(){
     
     Route::resource('infaq_rutin','IrController');
+    Route::resource('user','UserController');
+    
     Route::get('/myIrMobile', 'IrController@index_mobile')->name('infaq_rutin.index_mobile');
     Route::get('/infaq_rutin_edit_delete/{id}', 'IrController@editDelete')->name('infaq_rutin.edit_delete');
     

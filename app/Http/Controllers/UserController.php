@@ -98,17 +98,12 @@ class UserController extends Controller
      */
     public function edit($id)
     {
-        // $today = Carbon::now(7)->toDateString();
-
-        // if($today != '2020-11-28')
-        //     return abort(403);
-
         $user = User::find($id);
 
-        $attachment = tAttachment::where('document_type_id','2')
-            ->where('reference_id',$user->id)->first();
+        // $attachment = tAttachment::where('document_type_id','2')
+        //     ->where('reference_id',$user->id)->first();
             
-        return view($this->view.'edit')->with(compact('user','attachment'));
+        return view('infaq_rutin.akun.edit')->with(compact('user'));
     }
 
     /**
@@ -118,7 +113,31 @@ class UserController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, $id){
+        
+        // dd($request);
+
+        $user = User::where('id', $id)->first();
+
+        // 'email' => 'unique:table_name,email,' . $user->id
+
+        $this->validate($request,[
+            'username' => 'required|unique:users,email,' . $id,
+            'password' => 'required'
+        ]);
+
+       
+        $user->update([
+            'email' => $request->username,
+            'password' => bcrypt($request->password)
+        ]);
+
+      
+        Alert::success("Berhasil Merubah Data Anda")->persistent("Close");
+        return redirect()->route('infaq_rutin.index');
+    }
+
+     public function update_freelancer(Request $request, $id)
     {
         $today = Carbon::now(7)->toDateString();
 
@@ -306,6 +325,8 @@ class UserController extends Controller
         return redirect()->route('profil.user', $user->id);
     }
 
+
+    
     /**
      * Remove the specified resource from storage.
      *

@@ -78,6 +78,13 @@
                     </li>    
                 @else
                     <li>
+                        <a href="{{ route('user.edit',Auth::id()) }}">
+                            <i class="material-icons">description</i>
+                            <span>Ubah Data Akun</span>
+                        </a>
+                    </li>
+                    <li>
+                        
                         <a href="javascript:void(0);" class="menu-toggle">
                             <i class="material-icons">description</i>
                             <span>IR</span>
