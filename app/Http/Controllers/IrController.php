@@ -42,8 +42,7 @@ class IrController extends Controller
             ->take(12)
             ->get();
     
-       return view('infaq_rutin.index_mobile')->with(compact('data'));
-    
+       return view('infaq_rutin.index_mobile')->with(compact('data'));    
     }
 
     /**
@@ -256,9 +255,6 @@ class IrController extends Controller
         }
         
 
-        
-        
-
         $sum = tIrDetail::where('ir_id', $ir_header->id)->sum('jumlah');
         
         $ir_header->update([
@@ -269,7 +265,7 @@ class IrController extends Controller
         session()->flash('success', 'Form submitted successfully');
 
         Alert::success("Berhasil Menambahkan Data IR, Verifikasi Pembayaran oleh KU")->persistent("Close");
-        return redirect()->route('infaq_rutin.index');
+        return redirect()->route('infaq_rutin.index_mobile');
     }
 
     /**

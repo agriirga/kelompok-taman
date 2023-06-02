@@ -269,16 +269,7 @@
             {!! $errors->first('jariyah_kelompok', '<p class="error">:message</p>') !!}
         </div>
     </div>
-
-    
-    
-
    
-
-    
-
-   
-
     <div class="col-sm-4">
         <div class="form-group form-float{{ $errors->has('total_amount') ? 'has-error': '' }} ">
             {!! Form::label('total_amount', 'Jumlah Total', ['class'=>'form-label']) !!}
