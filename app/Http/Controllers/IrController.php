@@ -29,6 +29,8 @@ class IrController extends Controller
     {
         if(Auth::user()->hasRole('KU'))
             return redirect(route('ku_verifikasi.index'));
+        else
+            return redirect(route('infaq_rutin.index_mobile'));
 
         return $dataTable->render('infaq_rutin.index');
     }
