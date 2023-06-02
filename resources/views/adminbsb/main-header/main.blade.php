@@ -2,7 +2,7 @@
         {{ route('login') }}
 @endif
     
-Page Loader -->
+<!-- Page Loader -->
 <div class="page-loader-wrapper">
     <div class="loader">
         <div class="preloader">
