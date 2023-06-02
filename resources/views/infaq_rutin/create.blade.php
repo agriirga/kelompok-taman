@@ -21,7 +21,7 @@
                 </div>
                 <div class="body">
                     {!! Form::open(['url' => route('infaq_rutin.store'),
-                        'method' => 'post','files' => 'true' ]) !!}
+                        'method' => 'post','files' => 'true', 'id'=>'form_submit' ]) !!}
                         @include('infaq_rutin.form')
                     {!! Form::close() !!}
                 </div>
@@ -35,9 +35,36 @@
 
 @section('scripts')
     <script>
+        
+        let total_ir_submit = 0;
 
-       
-            
+        document.querySelector('#form_submit').onsubmit = function(e){
+            e.preventDefault();
+            swal({
+                title: "Total IR : " + total_ir_submit, 
+                text: "Apakah anda yakin mengirim IR ini ?",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonColor: '#DD6B55',
+                confirmButtonText: 'IYA, kirim IR ini ',
+                cancelButtonText: "TIDAK",
+                closeOnConfirm: false,
+                closeOnCancel: false
+            },
+            function(isConfirm){
+
+                if (isConfirm){
+                    // swal("Shortlisted!", "Candidates are successfully shortlisted!", "success");
+                    document.getElementById('form_submit').submit();
+                    return true;
+                } else {
+                    // swal.closeOnCancel();
+                    swal("DIBATALKAN", "Anda dapat melanjutkan pengisian DRAFT ini", "warning");
+                    // e.preventDefault();
+                    // return false;
+                }
+            });
+        };
         
         function getCurrency(value) {
             // console.clear();
@@ -185,7 +212,8 @@
             + infaq_daerah + infaq_desa + jariyah_daerah+ jariyah_desa+jariyah_kelompok;
         console.log(totalAmount);
 
-        totalAmount =parseInt( totalAmount ).toLocaleString();
+        totalAmount = parseInt( totalAmount ).toLocaleString();
+        total_ir_submit = totalAmount;
         
         document.getElementById("total_amount").value = totalAmount;
       }
