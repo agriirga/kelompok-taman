@@ -1,6 +1,7 @@
 <section>
     @if(!Auth::user())
         {{ route('login') }}
+        
     @endif
     <!-- Left Sidebar -->
     <aside id="leftsidebar" class="sidebar">

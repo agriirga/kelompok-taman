@@ -17,10 +17,7 @@ Route::get('/privacy_policy', 'WelcomeController@privacy');
 
 Auth::routes();
 
-Route::get('/admin', function()
-{
-	return view('auth.login');
-});
+
 
 
 Route::group(['middleware' => ['web', 'auth', 'revalidate']],function(){
@@ -37,5 +34,6 @@ Route::group(['middleware' => ['web', 'auth', 'revalidate']],function(){
     Route::get('/home', 'HomeController@index')->name('home');
 
     Route::resource('ku_verifikasi', 'KuController');
+
     
 });
