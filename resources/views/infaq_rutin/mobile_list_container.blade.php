@@ -17,7 +17,7 @@
                     <p class="list-item-description">{{ number_format($items[$i]->jumlah_total , 0 , '.' , ',' ) ." (" . $items[$i]->status->nama_status . ")" }}</p>
                 </div>
                 <div class="list-item-buttons">
-                    @if($items[$i]->status_id === 0)
+                    @if($items[$i]->status_id == 0)
                        
                        <a href="javascript:void(0);" 
                             {{-- onclick="return ('Apakah anda yakin akan menghapus {{$items[$i]->month->nama_bulan .' - ' . $items[$i]->tahun}} ?') " --}}
@@ -25,6 +25,12 @@
                             class="btn btn-danger btn-sm" style="margin-left: 10px;"><i class="material-icons">delete</i>
                        </a>
 
+                       &ensp;
+
+
+                       <a href="{{ route('infaq_rutin.show', $items[$i]->id) }}" class="btn btn-info btn-sm"><i class="material-icons">visibility</i>
+                       
+                        </a>
 
                     </a>
          

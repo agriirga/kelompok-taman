@@ -134,7 +134,8 @@ class UserController extends Controller
 
       
         Alert::success("Berhasil Merubah Data Anda")->persistent("Close");
-        return redirect()->route('infaq_rutin.index');
+        // return redirect()->route('infaq_rutin.index');
+        return redirect(route('infaq_rutin.index_mobile'));
     }
 
      public function update_freelancer(Request $request, $id)
