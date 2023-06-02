@@ -27,6 +27,9 @@ class IrController extends Controller
      */
     public function index(PersonalIrDataTable $dataTable)
     {
+        if(Auth::user()->hasRole('KU'))
+            return redirect(route('ku_verifikasi.index'));
+
         return $dataTable->render('infaq_rutin.index');
     }
 
