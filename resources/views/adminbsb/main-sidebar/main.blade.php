@@ -1,5 +1,5 @@
 <section>
-    @if(auth()->check())
+    @if(!Auth::user())
         {{ route('login') }}
     @endif
     <!-- Left Sidebar -->
