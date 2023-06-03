@@ -66,55 +66,95 @@
             });
         };
         
+        // function getCurrency(value) {
+        //     // console.clear();
+        //     var map = new Map();
+        //     let i = 0;
+        //     const currency = [2000,1000,500, 200, 100, 50, 20, 10, 5, 2, 1];
+        //     //loop unitll value 0
+        //     while (value) {
+        //         //if divide in non-zero add in map
+        //         if (Math.floor(value / currency[i])  != 0) {
+        //         map.set(currency[i],Math.floor( value / currency[i]));
+        //         //update value using mod
+        //         value = value % currency[i];
+        //         }
+        //         i++;
+        //     }
+            
+        //     // debugger;
+        //     for (var [key, value] of map) {
+        //         console.log(key + ' = ' + value);
+        //     }
+        // }
+
+        // function getChange(input) {
+        //     // input.addEventListener("keyup", getChange);
+        //     console.log(input);
+        //     // 48 - 57 (0-9)
+        //     var str1 = input.value;
+        //     if (
+        //         str1[str1.length - 1].charCodeAt() < 48 ||
+        //         str1[str1.length - 1].charCodeAt() > 57
+        //     ) {
+        //         input.value = str1.substring(0, str1.length - 1);
+        //         return;
+        //     }
+
+        //     // t.replace(/,/g,'')
+        //     let str = input.value.replace(/,/g, "");
+
+        //     let value = +str;
+        //     getCurrency(value)
+        //     input.value = value.toLocaleString();
+            
+        //     let real_var = input.name; 
+        //     real_var =real_var.replace("display_", "");;
+        //     console.log(real_var);
+        //     document.getElementById(real_var).value = str;
+
+        //     calculateSum();
+        // }
+
         function getCurrency(value) {
-            // console.clear();
             var map = new Map();
             let i = 0;
-            const currency = [2000,1000,500, 200, 100, 50, 20, 10, 5, 2, 1];
-            //loop unitll value 0
+            const currency = [2000, 1000, 500, 200, 100, 50, 20, 10, 5, 2, 1];
+
             while (value) {
-                //if divide in non-zero add in map
-                if (Math.floor(value / currency[i])  != 0) {
-                map.set(currency[i],Math.floor( value / currency[i]));
-                //update value using mod
-                value = value % currency[i];
+                if (Math.floor(value / currency[i]) != 0) {
+                    map.set(currency[i], Math.floor(value / currency[i]));
+                    value = value % currency[i];
                 }
                 i++;
             }
-            
-            // debugger;
+
             for (var [key, value] of map) {
                 console.log(key + ' = ' + value);
             }
         }
 
+        function formatNumberWithCommas(number) {
+            return number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+
         function getChange(input) {
-            // input.addEventListener("keyup", getChange);
-            console.log(input);
-            // 48 - 57 (0-9)
-            var str1 = input.value;
-            if (
-                str1[str1.length - 1].charCodeAt() < 48 ||
-                str1[str1.length - 1].charCodeAt() > 57
-            ) {
-                input.value = str1.substring(0, str1.length - 1);
-                return;
+            var str = input.value.replace(/,/g, "");
+            var value = parseFloat(str);
+
+            if (isNaN(value)) {
+                input.value = "";
+            } else {
+                input.value = formatNumberWithCommas(value);
+                // getCurrency(value);
             }
 
-            // t.replace(/,/g,'')
-            let str = input.value.replace(/,/g, "");
-
-            let value = +str;
-            getCurrency(value)
-            input.value = value.toLocaleString();
-            
-            let real_var = input.name; 
-            real_var =real_var.replace("display_", "");;
-            console.log(real_var);
+            let real_var = input.name.replace("display_", "");
             document.getElementById(real_var).value = str;
 
             calculateSum();
         }
+
 
             
 
