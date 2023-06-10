@@ -28,11 +28,11 @@
                        &ensp;
 
 
-                       {{-- <a href="{{ route('infaq_rutin.edit', $items[$i]->id) }}" class="btn btn-warning btn-sm"><i class="material-icons">mode_edit</i>
+                       <a href="{{ route('infaq_rutin.edit', $items[$i]->id) }}" class="btn btn-warning btn-sm"><i class="material-icons">mode_edit</i>
                        
                         </a>
 
-                        &ensp; --}}
+                        &ensp;
 
                         
                         <a href="{{ route('infaq_rutin.show', $items[$i]->id) }}" class="btn btn-info btn-sm"><i class="material-icons">visibility</i>

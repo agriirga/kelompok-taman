@@ -56,7 +56,7 @@
                                 {!! Form::label('status', 'Status Verifikasi', ['class'=>'form-label']) !!}
                                 <div class="form-line">
                                     {!! Form::select ('status', 
-                                        App\mStatusIr::where('id','<>',0)->get()->pluck('nama_status','id'),null,
+                                        App\mStatusIr::where('id','=',1)->get()->pluck('nama_status','id'),null,
                                         [
                                             'class' => 'js-selectize',
                                             'placeholder' => 'Pilih Status',

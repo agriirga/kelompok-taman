@@ -29,7 +29,9 @@ class KuController extends Controller
         $ir = tInfaqRutin::with('user','month','detail','status')->findOrFail($id);
         $yearNow = Carbon::today()->year;
         
-        $tahun = [$yearNow-1 => $yearNow-1, $yearNow => $yearNow];
+        // $tahun = [$yearNow-1 => $yearNow-1, $yearNow => $yearNow];
+        $tahun = [$yearNow => $yearNow];
+        
         $monthNow = Carbon::today()->month;
 
         $bulan = mBulan::whereBetween('id', [$monthNow-1, $monthNow+1]); 

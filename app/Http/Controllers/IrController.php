@@ -53,7 +53,9 @@ class IrController extends Controller
     public function create()
     {
         $yearNow = Carbon::today()->year;
-        $tahun = [$yearNow-1 => $yearNow-1, $yearNow => $yearNow];
+        // $tahun = [$yearNow-1 => $yearNow-1, $yearNow => $yearNow];
+        $tahun = [$yearNow => $yearNow];
+        
         $jatah = JatahJamaahTaman::where('user_id', Auth()->id())->first();
         
         return view('infaq_rutin.create')->with(compact('tahun','jatah'));
@@ -277,10 +279,15 @@ class IrController extends Controller
     public function show($id)
     {
         $ir = tInfaqRutin::with('user','month','detail','status')->findOrFail($id);
+        
+        if($ir->user_id != Auth::id())
+            abort(403);
 
         $yearNow = Carbon::today()->year;
         
-        $tahun = [$yearNow-1 => $yearNow-1, $yearNow => $yearNow];
+        // $tahun = [$yearNow-1 => $yearNow-1, $yearNow => $yearNow];
+        $tahun = [$yearNow => $yearNow];
+        
         $monthNow = Carbon::today()->month;
 
         $bulan = mBulan::whereBetween('id', [$monthNow-1, $monthNow+1]); 
@@ -297,6 +304,11 @@ class IrController extends Controller
     {
         // dd('EDIT ' . $id);
         $ir = tInfaqRutin::with('user','month','detail','status')->findOrFail($id);
+        
+        if($ir->user_id != Auth::id())
+            abort(403);
+
+
 
         $yearNow = Carbon::today()->year;
         $tahun = [$yearNow-1 => $yearNow-1, $yearNow => $yearNow];
@@ -316,14 +328,16 @@ class IrController extends Controller
             $ir_detail->prepend(strval(number_format($detail->jumlah,0,'.',',')),$detail->nama_komponen);
         }
 
-        // dd($ir_detail);
         return $ir_detail;
     }
     public function editDelete($id)
     {
-        $ir_header = tInfaqRutin::destroy($id);
-        // $ir_detail = tIrDetail::where('ir_id', $id)->get()->delete();
+        $ir = tInfaqRutin::findOrFail($id);
+        if($ir->user_id != Auth::id())
+            abort(403);
 
+        $ir_header = tInfaqRutin::destroy($id);
+        
         Alert::success("Berhasil Menghapus Draft IR")->persistent("Close");
         return redirect()->back();
     }
