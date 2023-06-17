@@ -20,7 +20,7 @@ Auth::routes();
 
 
 
-Route::group(['middleware' => ['web', 'auth']],function(){
+Route::group(['middleware' => ['web', 'auth','revalidate']],function(){
     
     Route::resource('infaq_rutin','IrController');
     Route::resource('user','UserController');
