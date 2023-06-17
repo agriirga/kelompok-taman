@@ -20,7 +20,7 @@ Auth::routes();
 
 
 
-Route::group(['middleware' => ['web', 'auth', 'revalidate']],function(){
+Route::group(['middleware' => ['web', 'auth']],function(){
     
     Route::resource('infaq_rutin','IrController');
     Route::resource('user','UserController');
@@ -28,7 +28,7 @@ Route::group(['middleware' => ['web', 'auth', 'revalidate']],function(){
     Route::get('/myIrMobile', 'IrController@index_mobile')->name('infaq_rutin.index_mobile');
     Route::get('/infaq_rutin_edit_delete/{id}', 'IrController@editDelete')->name('infaq_rutin.edit_delete');
     
-    Route::post('/infaq_rutin', 'IrController@store')->name('infaq_rutin.store')->middleware('prevent.form.resubmission');
+    Route::post('/infaq_rutin', 'IrController@store')->name('infaq_rutin.store');//->middleware('prevent.form.resubmission');
     Route::get('/', 'HomeController@index')->name('home');
     
     Route::get('/home', 'HomeController@index')->name('home');
