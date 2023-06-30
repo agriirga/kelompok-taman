@@ -91,19 +91,20 @@ class IrController extends Controller
             'sodaqoh_kegiatan' => 'required|numeric|min:100',
             'ckm' => 'required|numeric|min:100',
             'peramutan_masjid' => 'required|numeric|min:100',
-           
-            // 'infaq_desa' => 'sometimes|nullable|numeric|min:100',
-            // 'jariyah_daerah' => 'sometimes|nullable|numeric|min:100',     
-            // 'jariyah_desa' => 'sometimes|nullable|numeric|min:100',     
-            // 'jariyah_kelompok' => 'sometimes|nullable|numeric|min:100',     
+            
+            'infaq_daerah' => 'sometimes|nullable|numeric|min:100',
+            'infaq_desa' => 'sometimes|nullable|numeric|min:100',
+            //'jariyah_daerah' => 'sometimes|nullable|numeric|min:100',     
+            //'jariyah_desa' => 'sometimes|nullable|numeric|min:100',     
+            //'jariyah_kelompok' => 'sometimes|nullable|numeric|min:100',     
         ]);
 
-        if($request->infaq_daerah){
+        /*if($request->infaq_daerah){
             $this->validate($request,['infaq_daerah' => 'sometimes|nullable|numeric|min:100']);
         }
         if($request->infaq_desa){
             $this->validate($request,['infaq_desa' => 'sometimes|nullable|numeric|min:100']);
-        }
+        }*/
         if($request->jariyah_daerah){
             $this->validate($request,['jariyah_daerah' => 'sometimes|nullable|numeric|min:100']);
         }
@@ -236,6 +237,12 @@ class IrController extends Controller
                 'nama_komponen' => 'JARIYAH DAERAH',
                 'jumlah' => $request->jariyah_daerah
             ]);
+        }else{
+            $ir_detail_jariyah_daerah = tIrDetail::create([
+                'ir_id' => $ir_header->id,
+                'nama_komponen' => 'JARIYAH DAERAH',
+                'jumlah' => 0
+            ]);
         }
 
         // JARIYAH DESA
@@ -245,6 +252,12 @@ class IrController extends Controller
                 'nama_komponen' => 'JARIYAH DESA',
                 'jumlah' => $request->jariyah_desa
             ]);
+        }else{
+            $ir_detail_jariyah_desa = tIrDetail::create([
+                'ir_id' => $ir_header->id,
+                'nama_komponen' => 'JARIYAH DESA',
+                'jumlah' => 0
+            ]);
         }
 
         // JARIYAH KELOMPOK
@@ -253,6 +266,12 @@ class IrController extends Controller
                 'ir_id' => $ir_header->id,
                 'nama_komponen' => 'JARIYAH KELOMPOK',
                 'jumlah' => $request->jariyah_kelompok
+            ]);
+        }else{
+            $ir_detail_jariyah_kelompok = tIrDetail::create([
+                'ir_id' => $ir_header->id,
+                'nama_komponen' => 'JARIYAH KELOMPOK',
+                'jumlah' => 0
             ]);
         }
         
@@ -373,7 +392,8 @@ class IrController extends Controller
             'ckm' => 'required|numeric|min:100',
             'peramutan_masjid' => 'required|numeric|min:100',
            
-            // 'infaq_desa' => 'sometimes|nullable|numeric|min:100',
+            'infaq_daerah' => 'sometimes|nullable|numeric|min:100',
+            'infaq_desa' => 'sometimes|nullable|numeric|min:100',
             // 'jariyah_daerah' => 'sometimes|nullable|numeric|min:100',     
             // 'jariyah_desa' => 'sometimes|nullable|numeric|min:100',     
             // 'jariyah_kelompok' => 'sometimes|nullable|numeric|min:100',     
@@ -503,6 +523,12 @@ class IrController extends Controller
                 'nama_komponen' => 'INFAQ DAERAH',
                 'jumlah' => $request->infaq_daerah
             ]);
+        }else{
+            $ir_detail_infaq_daerah = tIrDetail::create([
+                'ir_id' => $ir_header->id,
+                'nama_komponen' => 'INFAQ DAERAH',
+                'jumlah' => 0
+            ]);
         }
        
 
@@ -512,6 +538,12 @@ class IrController extends Controller
                 'ir_id' => $ir_header->id,
                 'nama_komponen' => 'INFAQ DESA',
                 'jumlah' => $request->infaq_desa
+            ]);
+        }else{
+            $ir_detail_infaq_desa = tIrDetail::create([
+                'ir_id' => $ir_header->id,
+                'nama_komponen' => 'INFAQ DESA',
+                'jumlah' => 0
             ]);
         }
         
@@ -523,6 +555,12 @@ class IrController extends Controller
                 'nama_komponen' => 'JARIYAH DAERAH',
                 'jumlah' => $request->jariyah_daerah
             ]);
+        }else{
+            $ir_detail_jariyah_daerah = tIrDetail::create([
+                'ir_id' => $ir_header->id,
+                'nama_komponen' => 'JARIYAH DAERAH',
+                'jumlah' => 0
+            ]);
         }
 
         // JARIYAH DESA
@@ -532,6 +570,12 @@ class IrController extends Controller
                 'nama_komponen' => 'JARIYAH DESA',
                 'jumlah' => $request->jariyah_desa
             ]);
+        }else{
+            $ir_detail_jariyah_desa = tIrDetail::create([
+                'ir_id' => $ir_header->id,
+                'nama_komponen' => 'JARIYAH DESA',
+                'jumlah' => 0
+            ]);
         }
 
         // JARIYAH KELOMPOK
@@ -540,6 +584,12 @@ class IrController extends Controller
                 'ir_id' => $ir_header->id,
                 'nama_komponen' => 'JARIYAH KELOMPOK',
                 'jumlah' => $request->jariyah_kelompok
+            ]);
+        }else{
+            $ir_detail_jariyah_kelompok = tIrDetail::create([
+                'ir_id' => $ir_header->id,
+                'nama_komponen' => 'JARIYAH KELOMPOK',
+                'jumlah' => 0
             ]);
         }
         
