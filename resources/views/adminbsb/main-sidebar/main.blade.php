@@ -75,9 +75,9 @@
                                 <a href="{{ route('ku_verifikasi.index') }}">List IR</a>
                             </li>
 
-                            {{-- <li>
-                                <a href="{{ route('infaq_rutin.create') }}">Tambahkan IR Baru</a>
-                            </li> --}}
+                            <li>
+                                <a href="{{ route('ku.create_ir_manual') }}">Tambahkan IR Baru (MANUAL)</a>
+                            </li> 
                         </ul>
                     </li>    
                 @else

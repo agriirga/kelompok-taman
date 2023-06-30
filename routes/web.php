@@ -34,6 +34,7 @@ Route::group(['middleware' => ['web', 'auth','revalidate']],function(){
     Route::get('/home', 'HomeController@index')->name('home');
 
     Route::resource('ku_verifikasi', 'KuController');
+    Route::get('/ku/create_manual', 'KuController@createIrManual')->name('ku.create_ir_manual');
 
     
 });

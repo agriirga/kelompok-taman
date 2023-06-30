@@ -33,6 +33,14 @@ class DaftarIrDataTable extends DataTable
 
             })
 
+            ->addColumn('show', function($request){ 
+                       
+                return view ('datatable._show',[
+                            'model'    => $request,
+                            'show_url' => route('infaq_rutin.show', $request->id),
+                    ]);
+            })
+
             ->editColumn('jumlah_total', function($request){
                 
                 $total = number_format( $request->jumlah_total , 0 , '.' , ',' ); 
@@ -59,7 +67,7 @@ class DaftarIrDataTable extends DataTable
 
             // })
 
-        ->rawColumns(['verifikasi','delete','periode'])
+        ->rawColumns(['verifikasi','delete','periode','show'])
         ->make('true');
     }
 
@@ -103,8 +111,9 @@ class DaftarIrDataTable extends DataTable
     {
         return [
             (['data'=> 'verifikasi' ,'name' => 'verifikasi' , 'title' => '' ,'orderable' => false,'searchable' => false, 'exportable' => false, 'printable'  => false, 'width' => '25px']),
+            (['data'=> 'show' ,'name' => 'show' , 'title' => '' ,'orderable' => false,'searchable' => false, 'exportable' => false, 'printable'  => false, 'width' => '25px']),
             
-            (['data'=> 'periode' ,'name' => 'periode' , 'title' => 'Periode']),            
+            (['data'=> 'periode' ,'name' => 'periode' , 'title' => 'Periode','orderable' => false,'searchable' => false,]),            
             (['data'=> 'user.name' ,'name' => 'user.name' , 'title' => 'Nama']),            
             (['data'=> 'jumlah_total' ,'name' => 'jumlah_total' , 'title' => 'Jumlah (Rupiah)']),
             (['data'=> 'status.nama_status' ,'name' => 'status.nama_status' , 'title' => 'Status']),

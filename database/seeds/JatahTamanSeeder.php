@@ -28,11 +28,12 @@ class JatahTamanSeeder extends Seeder
                 break;
 
 
-            $user->update([
+            /*$user->update([
                 'name' => $row->nama,
                 'email' => $row->username,
                 'password' => bcrypt('taman')
-            ]);
+            ]);*/
+
             $user_id = intval($row->user_id);
             // dd($user_id);
             $jatah = JatahJamaahTaman::where('user_id', $user->id)->first();
@@ -51,6 +52,8 @@ class JatahTamanSeeder extends Seeder
                     'nilai_peramutan_masjid' => $row->peramutan_masjid,
                     'nilai_ckm' => $row->ckm     
                 ]);
+
+                echo $jatah .PHP_EOL;
             }
             else{
                 $jatah->update([

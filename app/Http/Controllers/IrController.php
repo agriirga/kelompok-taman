@@ -280,12 +280,14 @@ class IrController extends Controller
     {
         $ir = tInfaqRutin::with('user','month','detail','status')->findOrFail($id);
         
-        if($ir->user_id != Auth::id())
-            abort(403);
-
+        if(!Auth::user()->hasRole('KU'))
+        {
+            if($ir->user_id != Auth::id())
+                abort(403);
+        }
+        
         $yearNow = Carbon::today()->year;
         
-        // $tahun = [$yearNow-1 => $yearNow-1, $yearNow => $yearNow];
         $tahun = [$yearNow => $yearNow];
         
         $monthNow = Carbon::today()->month;
