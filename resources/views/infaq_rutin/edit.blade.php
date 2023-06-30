@@ -122,15 +122,10 @@
             // display_jariyah_kelompok
 
             var display_jariyah_kelompok = document.getElementById('display_jariyah_kelompok');
-            display_jariyah_kelompok.value= "{{$ir_detail["JARIYAH KELOMPOK"]}}";
+            var jar_kelompok = "{{$ir_detail["JARIYAH KELOMPOK"]}}";
+            display_jariyah_kelompok.value= jar_kelompok;
             getChange(display_jariyah_kelompok);
 
-
-           
-            
-            
-            
-            
             
             // document.getElementsByName('display_jariyah_kelompok')[0].value = {{number_format($ir->detail[16]->jumlah,0,'.',',')}};
         }

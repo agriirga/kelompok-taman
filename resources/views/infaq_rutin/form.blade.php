@@ -18,7 +18,7 @@
 
     <div class="col-sm-6">
         <div class="form-group form-float{{ $errors->has('tahun') ? 'has-error': '' }} ">
-            {!! Form::label('tahun', 'Tahun ', ['class'=>'form-label']) !!}
+            {!! Form::label('tahun', 'Tahun  ', ['class'=>'form-label']) !!}
             <div class="form-line">
                 {!! Form::select ('tahun', $tahun, null,[
                     'class' => 'js-selectize',
@@ -44,7 +44,7 @@
 
     <div class="col-sm-4">
         <div class="form-group form-float{{ $errors->has('seperempat_ir') ? 'has-error': '' }} ">
-            {!! Form::label('seperempat_ir', '1/4 % Pemb. Masjid Daerah', ['class'=>'form-label']) !!}
+            {!! Form::label('seperempat_ir', '1/4 IR (%) Pemb. Masjid Daerah', ['class'=>'form-label']) !!}
             <div class="form-line">
                 {!! Form::text('display_seperempat_ir', null, ['class'=>'form-control','oninput' => 'getChange(this)']) !!} 
                 {!! Form::hidden('seperempat_ir', 0, ['class'=>'form-control','onchange' => 'calculateSum()']) !!} 
