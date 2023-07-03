@@ -72,7 +72,7 @@
                         </a>
                         <ul class="ml-menu">
                             <li>
-                                <a href="{{ route('ku_verifikasi.index') }}">List IR</a>
+                                <a href="{{ route('ku_verifikasi.index') }}">Daftar IR Jamaah</a>
                             </li>
 
                             <li>

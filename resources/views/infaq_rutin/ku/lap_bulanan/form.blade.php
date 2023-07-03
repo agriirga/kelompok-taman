@@ -33,7 +33,7 @@
 
 </div>
 
-{!! Form::submit ('Simpan',['class'=>'btn btn-primary waves-effect']) !!}  
+{!! Form::submit ('Generate',['class'=>'btn btn-primary waves-effect']) !!}  
 
 {{-- {!! Form::submit ('Submit',['class'=>'btn btn-primary waves-effect', 'id'=> 'submit']) !!}   --}}
 

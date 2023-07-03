@@ -48,9 +48,14 @@ class KuController extends Controller
     public function transformIrData($ir){
         $ir_detail = collect();
 
-        foreach($ir->detail as $detail){
-            $ir_detail->prepend($detail->jumlah,$detail->nama_komponen);
+        if($ir->detail){
+            foreach($ir->detail as $detail){
+                $ir_detail->prepend($detail->jumlah,$detail->nama_komponen);
+            }
+        }else{
+            return null;
         }
+        
 
         return $ir_detail;
     }
@@ -58,16 +63,19 @@ class KuController extends Controller
 
     public function downloadDataBulanan(Request $request){
 
+        
+        $this->validate($request,[
+            'bulan' => 'required',
+            'tahun' => 'required',
+        ]);
+
         $bulan = $request->bulan;
         $tahun = $request->tahun;
 
 
 
         $list_ir_verified = tVerifikasiIr::with('ir_header.detail')->where('month',$bulan)->where('year',$tahun)->get();
-        // dd($list_ir_verified);
-        
-        
-        
+      
             
             $file_ir = Excel::create('Data_IR_'.$bulan.'_tahun_'. $tahun, 
                     function($excel) use ($list_ir_verified, $bulan, $tahun){
@@ -103,9 +111,16 @@ class KuController extends Controller
 
                             foreach($list_ir_verified as $verif){
 
+                                if(is_null($verif->ir_header))
+                                    continue;
+
                                 $ir_detail = $this->transformIrData($verif->ir_header);
         
+                                if(is_null($ir_detail))
+                                    continue;
+                                
                                 $ir = $ir_detail["IR"];
+                                    
                                 $total_ir+=$ir;
                                 
                                 $seperempat_ir = $ir_detail["1/4 IR"];
