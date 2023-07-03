@@ -77,7 +77,11 @@
 
                             <li>
                                 <a href="{{ route('ku.create_ir_manual') }}">Tambahkan IR Baru (MANUAL)</a>
-                            </li> 
+                            </li>
+                            
+                            <li>
+                                <a href="{{ route('ku.create_data_bulanan') }}">Download Laporan Bulanan</a>
+                            </li>
                         </ul>
                     </li>    
                 @else

@@ -9,8 +9,10 @@ use Carbon\Carbon;
 use App\tInfaqRutin;
 use App\mBulan;
 use App\tVerifikasiIr;
+use App\tIrDetail;
 
 use Alert;
+use Excel;
 
 class KuController extends Controller
 {
@@ -34,9 +36,202 @@ class KuController extends Controller
         return view('infaq_rutin.ku.create_ir.create')->with(compact('tahun'));
     }
 
-    /*
-    public function storeIrManual(){
+    public function createDataBulanan(){
+        $yearNow = Carbon::today()->year;
+        $tahun = [$yearNow => $yearNow];
+        
+        // $jatah = JatahJamaahTaman::where('user_id', $user_id)->first();
+        
+        return view('infaq_rutin.ku.lap_bulanan.create')->with(compact('tahun'));
+    }
+
+    public function transformIrData($ir){
+        $ir_detail = collect();
+
+        foreach($ir->detail as $detail){
+            $ir_detail->prepend($detail->jumlah,$detail->nama_komponen);
+        }
+
+        return $ir_detail;
+    }
+
+
+    public function downloadDataBulanan(Request $request){
+
+        $bulan = $request->bulan;
+        $tahun = $request->tahun;
+
+
+
+        $list_ir_verified = tVerifikasiIr::with('ir_header.detail')->where('month',$bulan)->where('year',$tahun)->get();
+        // dd($list_ir_verified);
+        
+        
+        
+            
+            $file_ir = Excel::create('Data_IR_'.$bulan.'_tahun_'. $tahun, 
+                    function($excel) use ($list_ir_verified, $bulan, $tahun){
+
+                        $excel->setTitle('Data_IR_'.$bulan.'_tahun_'. $tahun);
+                        $excel->setCreator('Kelompok Taman');
+
+                        $excel->sheet('Data IR',function($sheet) use ($list_ir_verified){
+                            $row = 1;
+                            $sheet->row($row,['Nama','Bulan','Tahun','IR','1/4 IR','Jimpitan','SDIT','Organisasi','Dhuafa','Pembinaan Generus',
+                                'Beras Pondok','Bata Merah','Sodaqoh Kegiatan','Peramutan Masjid','CKM','Infaq Daerah','Infaq Desa','Jariyah Daerah', 'Jariyah Desa','Jariyah Kelompok','TOTAL']);
+
+                            $total_ir = 0;
+                            $total_seperempat_ir = 0;
+                            $total_jimpitan = 0;
+                            $total_sdit= 0;
+                            $total_organisasi = 0;
+                            $total_dhuafa =0;
+                            $total_pembinaan_generus = 0;
+                            $total_beras_pondok = 0;
+                            $total_bata_merah =0;
+                            $total_sodaqoh_kegiatan =0;
+                            $total_peramutan_masjid =0;
+                            $total_ckm = 0;
+                            $total_infaq_daerah= 0;
+                            $total_infaq_desa = 0;
+                            $total_jariyah_daerah=0;
+                            $total_jariyah_desa=0;
+                            $total_jariyah_kelompok=0;
+
+                            $total_sum = 0;
+
+
+                            foreach($list_ir_verified as $verif){
+
+                                $ir_detail = $this->transformIrData($verif->ir_header);
+        
+                                $ir = $ir_detail["IR"];
+                                $total_ir+=$ir;
+                                
+                                $seperempat_ir = $ir_detail["1/4 IR"];
+                                $total_seperempat_ir +=$seperempat_ir;
+
+                                $jimpitan = isset($ir_detail["JIMPITAN"]) ? $ir_detail["JIMPITAN"] : 0 ;
+                                $total_jimpitan += $jimpitan;
+
+                                $sdit = isset($ir_detail["SIAR-SIAR SDIT"]) ? $ir_detail["SIAR-SIAR SDIT"] :0;
+                                $total_sdit+= $sdit;
+
+                                $organisasi = isset($ir_detail["ORGANISASI"]) ?$ir_detail["ORGANISASI"] :0 ;
+                                $total_organisasi+= $organisasi;
+
+                                $dhuafa = isset($ir_detail["DHUAFA"]) ? $ir_detail["DHUAFA"] :0;
+                                $total_dhuafa+=$dhuafa;
+                                
+                                $pembinaan_generus = isset($ir_detail["Pembinaan Generus"]) ? $ir_detail["Pembinaan Generus"] : 0;
+                                $total_pembinaan_generus+=$pembinaan_generus;
+                                
+                                $beras_pondok = isset($ir_detail["BERAS PONDOK"]) ? $ir_detail["BERAS PONDOK"] :0 ;
+                                $total_beras_pondok += $beras_pondok;
+
+                                $bata_merah = isset($ir_detail["BATA MERAH"]) ? $ir_detail["BATA MERAH"] :0;
+                                $total_bata_merah +=$bata_merah;
+                                
+                                $sodaqoh_kegiatan = isset($ir_detail["SODAQOH KEGIATAN"]) ? $ir_detail["SODAQOH KEGIATAN"] :0;
+                                $total_sodaqoh_kegiatan += $sodaqoh_kegiatan;
+
+                                $peramutan_masjid = isset($ir_detail["PERAMUTAN MASJID"])  ? $ir_detail["PERAMUTAN MASJID"] : 0;
+                                $total_peramutan_masjid +=$peramutan_masjid;
+
+                                $ckm = isset($ir_detail["CKM"])  ? $ir_detail["CKM"] : 0;
+                                $total_ckm +=$ckm;
+                                
+                                $infaq_daerah = isset($ir_detail["INFAQ DAERAH"])  ? $ir_detail["INFAQ DAERAH"] : 0 ;
+                                $total_infaq_daerah +=$infaq_daerah;
+
+                                $infaq_desa = isset($ir_detail["INFAQ DESA"])  ? $ir_detail["INFAQ DESA"] : 0 ;
+                                $total_infaq_desa+=$infaq_desa;
+
+                                $jariyah_daerah =isset($ir_detail["JARIYAH DAERAH"])  ? $ir_detail["JARIYAH DAERAH"] : 0 ;
+                                $total_jariyah_daerah += $jariyah_daerah;
+                                
+                                $jariyah_desa = isset($ir_detail["JARIYAH DESA"])  ?$ir_detail["JARIYAH DESA"] : 0 ;
+                                $total_jariyah_desa +=$jariyah_desa;
+
+                                $jariyah_kelompok = isset($ir_detail["JARIYAH KELOMPOK"])  ?$ir_detail["JARIYAH KELOMPOK"] : 0;
+                                $total_jariyah_kelompok +=$jariyah_kelompok;
+
+                                $total_row =  $verif->ir_header->jumlah_total;
+                                $total_sum += $total_row;
+                                
+                                
+
+                                $sheet->row(++$row,[
+                                        $verif->ir_header->user->name,
+                                        $verif->ir_header->month->nama_bulan,
+                                        $verif->ir_header->tahun,
+                                        $ir,
+                                        $seperempat_ir,
+                                        $jimpitan,
+                                        $sdit,
+                                        $organisasi,
+                                        $dhuafa,
+                                        $pembinaan_generus,
+                                        $beras_pondok,
+                                        $bata_merah, 
+                                        $sodaqoh_kegiatan,
+                                        $peramutan_masjid,
+                                        $ckm,
+                                        $infaq_daerah,
+                                        $infaq_desa,
+                                        $jariyah_daerah,
+                                        $jariyah_desa,
+                                        $jariyah_kelompok,
+                                        $total_row,                                        
+                                    ]
+                                );
+        
+                            }
+
+                            // dd($row);
+                            // $merge = 'A'. intval($row+1) .' :C'.intval($row+1);
+                            // $sheet->mergeCells("'".$merge."'");
+
+                            $sheet->row(++$row,[
+                                "",
+                                "",
+                                "",
+                                $total_ir,
+                                $total_seperempat_ir,
+                                $total_jimpitan,
+                                $total_sdit,
+                                $total_organisasi,
+                                $total_dhuafa,
+                                $total_pembinaan_generus,
+                                $total_beras_pondok,
+                                $total_bata_merah, 
+                                $total_sodaqoh_kegiatan,
+                                $total_peramutan_masjid,
+                                $total_ckm,
+                                $total_infaq_daerah,
+                                $total_infaq_desa,
+                                $total_jariyah_daerah,
+                                $total_jariyah_desa,
+                                $total_jariyah_kelompok,
+                                $total_sum
+                                // $total_verif->ir_header->jumlah_total,                                        
+                            ]
+                        );
+                                                        
+
+                        });
+            
+            })->export('xlsx');//,storage_path('exports\inka'),true);
+
+
+        
+        
+    }
+
+
+    public function storeIrManual(Request $request){
         $this->validate($request,[
+            'user_id' => 'required',
             'bulan' => 'required',
             'tahun' => 'required',
             // 'ir' => 'required|regex:^[1-9][0-9]+^|not_in:0',  
@@ -46,42 +241,44 @@ class KuController extends Controller
             
             'ir'=> 'required|numeric|min:100',
             'seperempat_ir'=> 'required|numeric|min:100',
-            'jimpitan'=> 'sometimes|nullable|numeric|min:100',
-            'siar2_sdit'=> 'sometimes|nullable|numeric|min:100',
+            // 'jimpitan'=> 'sometimes|nullable|numeric|min:100',
+            // 'siar2_sdit'=> 'sometimes|nullable|numeric|min:100',
 
-            'organisasi' => 'sometimes|numeric|min:100',
-            'dhuafa' => 'sometimes|numeric|min:100',
-            'pembinaan_generus' => 'sometimes|numeric|min:100',
-            'bata_merah' => 'sometimes|numeric|min:100',
-            'beras_pondok' => 'sometimes|numeric|min:100',
-            'sodaqoh_kegiatan' => 'sometimes|numeric|min:100',
-            'ckm' => 'sometimes|numeric|min:100',
-            'peramutan_masjid' => 'sometimes|numeric|min:100',
-           
+            // 'organisasi' => 'sometimes|numeric|min:100',
+            // 'dhuafa' => 'sometimes|numeric|min:100',
+            // 'pembinaan_generus' => 'sometimes|numeric|min:100',
+            // 'bata_merah' => 'sometimes|numeric|min:100',
+            // 'beras_pondok' => 'sometimes|numeric|min:100',
+            // 'sodaqoh_kegiatan' => 'sometimes|numeric|min:100',
+            // 'ckm' => 'sometimes|numeric|min:100',
+            // 'peramutan_masjid' => 'sometimes|numeric|min:100',
+            
+            // 'infaq_daerah' => 'sometimes|nullable|numeric|min:100',
             // 'infaq_desa' => 'sometimes|nullable|numeric|min:100',
-            // 'jariyah_daerah' => 'sometimes|nullable|numeric|min:100',     
-            // 'jariyah_desa' => 'sometimes|nullable|numeric|min:100',     
-            // 'jariyah_kelompok' => 'sometimes|nullable|numeric|min:100',     
+            //'jariyah_daerah' => 'sometimes|nullable|numeric|min:100',     
+            //'jariyah_desa' => 'sometimes|nullable|numeric|min:100',     
+            //'jariyah_kelompok' => 'sometimes|nullable|numeric|min:100',     
         ]);
 
-        if($request->infaq_daerah){
+        /*if($request->infaq_daerah){
             $this->validate($request,['infaq_daerah' => 'sometimes|nullable|numeric|min:100']);
         }
         if($request->infaq_desa){
             $this->validate($request,['infaq_desa' => 'sometimes|nullable|numeric|min:100']);
-        }
-        if($request->jariyah_daerah){
-            $this->validate($request,['jariyah_daerah' => 'sometimes|nullable|numeric|min:100']);
-        }
-        if($request->jariyah_desa){
-            $this->validate($request,['jariyah_desa' => 'sometimes|nullable|numeric|min:100']);
-        }
-        if($request->jariyah_kelompok){
-            $this->validate($request,['jariyah_kelompok' => 'sometimes|nullable|numeric|min:100']);
-        }
+        }*/
+
+        // if($request->jariyah_daerah){
+        //     $this->validate($request,['jariyah_daerah' => 'sometimes|nullable|numeric|min:100']);
+        // }
+        // if($request->jariyah_desa){
+        //     $this->validate($request,['jariyah_desa' => 'sometimes|nullable|numeric|min:100']);
+        // }
+        // if($request->jariyah_kelompok){
+        //     $this->validate($request,['jariyah_kelompok' => 'sometimes|nullable|numeric|min:100']);
+        // }
 
         $ir_header = tInfaqRutin::create([
-            'user_id' => Auth::id(),
+            'user_id' => $request->user_id,
             'bulan' => $request->bulan,
             'tahun' => $request->tahun,
             'status_id' => 0
@@ -102,77 +299,167 @@ class KuController extends Controller
         ]);
 
         // SDIT
-        $ir_detail_sdit = tIrDetail::create([
-            'ir_id' => $ir_header->id,
-            'nama_komponen' => 'SIAR-SIAR SDIT',
-            'jumlah' => $request->siar2_sdit
-        ]);
+        if($request->siar2_sdit){
+            $ir_detail_sdit = tIrDetail::create([
+                'ir_id' => $ir_header->id,
+                'nama_komponen' => 'SIAR-SIAR SDIT',
+                'jumlah' => $request->siar2_sdit
+            ]);
+        }else{
+            $ir_detail_sdit = tIrDetail::create([
+                'ir_id' => $ir_header->id,
+                'nama_komponen' => 'SIAR-SIAR SDIT',
+                'jumlah' => 0
+            ]);
+        }
+        
 
         // Jimpitan
-        $ir_detail_jimpitan = tIrDetail::create([
-            'ir_id' => $ir_header->id,
-            'nama_komponen' => 'JIMPITAN',
-            'jumlah' => $request->jimpitan
-        ]);
+        if($request->jimpitan){
+            $ir_detail_jimpitan = tIrDetail::create([
+                'ir_id' => $ir_header->id,
+                'nama_komponen' => 'JIMPITAN',
+                'jumlah' => $request->jimpitan
+            ]);
+        }else{
+            $ir_detail_jimpitan = tIrDetail::create([
+                'ir_id' => $ir_header->id,
+                'nama_komponen' => 'JIMPITAN',
+                'jumlah' => 0
+            ]);
+        }
+        
 
         // ORGANISASI
-        $ir_detail_oragnisasi = tIrDetail::create([
-            'ir_id' => $ir_header->id,
-            'nama_komponen' => 'ORGANISASI',
-            'jumlah' => $request->organisasi
-        ]);
+        if($request->organisasi){
+            $ir_detail_oragnisasi = tIrDetail::create([
+                'ir_id' => $ir_header->id,
+                'nama_komponen' => 'ORGANISASI',
+                'jumlah' => $request->organisasi
+            ]);
+        }else{
+            $ir_detail_oragnisasi = tIrDetail::create([
+                'ir_id' => $ir_header->id,
+                'nama_komponen' => 'ORGANISASI',
+                'jumlah' => 0
+            ]);
+        }
+        
 
         
         // DHUAFA
-        $ir_detail_sodaqoh_daerah_desa_kelompok = tIrDetail::create([
-            'ir_id' => $ir_header->id,
-            'nama_komponen' => 'DHUAFA',
-            'jumlah' => $request->dhuafa
-        ]);
+        if($request->dhuafa){
+            $ir_detail_sodaqoh_daerah_desa_kelompok = tIrDetail::create([
+                'ir_id' => $ir_header->id,
+                'nama_komponen' => 'DHUAFA',
+                'jumlah' => $request->dhuafa
+            ]);
+        }else{
+            $ir_detail_sodaqoh_daerah_desa_kelompok = tIrDetail::create([
+                'ir_id' => $ir_header->id,
+                'nama_komponen' => 'DHUAFA',
+                'jumlah' => 0
+            ]);
+        }
+        
 
         // Pembinaan Generus
-        $ir_detail_ppg = tIrDetail::create([
-            'ir_id' => $ir_header->id,
-            'nama_komponen' => 'Pembinaan Generus',
-            'jumlah' => $request->pembinaan_generus
-        ]);
+        if($request->pembinaan_generus){
+            $ir_detail_ppg = tIrDetail::create([
+                'ir_id' => $ir_header->id,
+                'nama_komponen' => 'Pembinaan Generus',
+                'jumlah' => $request->pembinaan_generus
+            ]);
+        }else{
+            $ir_detail_ppg = tIrDetail::create([
+                'ir_id' => $ir_header->id,
+                'nama_komponen' => 'Pembinaan Generus',
+                'jumlah' => 0
+            ]);
+        }
+        
 
         // Beras Pondok
-        $ir_detail_beras_pondok = tIrDetail::create([
-            'ir_id' => $ir_header->id,
-            'nama_komponen' => 'BERAS PONDOK',
-            'jumlah' => $request->beras_pondok
-        ]);
+        if($request->beras_pondok){
+            $ir_detail_beras_pondok = tIrDetail::create([
+                'ir_id' => $ir_header->id,
+                'nama_komponen' => 'BERAS PONDOK',
+                'jumlah' => $request->beras_pondok
+            ]);
+        }else{
+            $ir_detail_beras_pondok = tIrDetail::create([
+                'ir_id' => $ir_header->id,
+                'nama_komponen' => 'BERAS PONDOK',
+                'jumlah' => 0
+            ]);
+        }
+        
 
         // BATA MERAH
-        $ir_detail_bata_merah = tIrDetail::create([
-            'ir_id' => $ir_header->id,
-            'nama_komponen' => 'BATA MERAH',
-            'jumlah' => $request->bata_merah
-        ]);
+        if($request->bata_merah){
+            $ir_detail_bata_merah = tIrDetail::create([
+                'ir_id' => $ir_header->id,
+                'nama_komponen' => 'BATA MERAH',
+                'jumlah' => $request->bata_merah
+            ]);
+        }else{
+            $ir_detail_bata_merah = tIrDetail::create([
+                'ir_id' => $ir_header->id,
+                'nama_komponen' => 'BATA MERAH',
+                'jumlah' => 0
+            ]);
+        }
+        
 
         
         // SODAQOH KEGIATAN
-        $ir_detail_sodaqoh_daerah_desa_kelompok = tIrDetail::create([
-            'ir_id' => $ir_header->id,
-            'nama_komponen' => 'SODAQOH KEGIATAN',
-            'jumlah' => $request->sodaqoh_kegiatan
-        ]);
-
+        if($request->sodaqoh_kegiatan){
+            $ir_detail_sodaqoh_daerah_desa_kelompok = tIrDetail::create([
+                'ir_id' => $ir_header->id,
+                'nama_komponen' => 'SODAQOH KEGIATAN',
+                'jumlah' => $request->sodaqoh_kegiatan
+            ]);
+    
+        }else{
+            $ir_detail_sodaqoh_daerah_desa_kelompok = tIrDetail::create([
+                'ir_id' => $ir_header->id,
+                'nama_komponen' => 'SODAQOH KEGIATAN',
+                'jumlah' => 0
+            ]);
+            
+        }
+        
         // PERAMUTAN MASJID
-        $ir_detail_peramutan_masjid = tIrDetail::create([
-            'ir_id' => $ir_header->id,
-            'nama_komponen' => 'PERAMUTAN MASJID',
-            'jumlah' => $request->peramutan_masjid
-        ]);
+        if($request->peramutan_masjid){
+            $ir_detail_peramutan_masjid = tIrDetail::create([
+                'ir_id' => $ir_header->id,
+                'nama_komponen' => 'PERAMUTAN MASJID',
+                'jumlah' => $request->peramutan_masjid
+            ]);
+        }else{
+            $ir_detail_peramutan_masjid = tIrDetail::create([
+                'ir_id' => $ir_header->id,
+                'nama_komponen' => 'PERAMUTAN MASJID',
+                'jumlah' => 0
+            ]);
+        }
+        
 
     
         // JATAH CKM
-        $ir_detail_ckm = tIrDetail::create([
-            'ir_id' => $ir_header->id,
-            'nama_komponen' => 'CKM',
-            'jumlah' => $request->ckm
-        ]);
+        if($request->ckm){
+            $ir_detail_ckm = tIrDetail::create([
+                'ir_id' => $ir_header->id,
+                'nama_komponen' => 'CKM',
+                'jumlah' => $request->ckm
+            ]);
+        }else{
+            $ir_detail_ckm = tIrDetail::create([
+                'ir_id' => $ir_header->id,
+                'nama_komponen' => 'CKM',
+                'jumlah' => 0
+            ]);
+        }
 
     
         // INFAQ DAERAH
@@ -181,6 +468,12 @@ class KuController extends Controller
                 'ir_id' => $ir_header->id,
                 'nama_komponen' => 'INFAQ DAERAH',
                 'jumlah' => $request->infaq_daerah
+            ]);
+        }else{
+            $ir_detail_infaq_daerah = tIrDetail::create([
+                'ir_id' => $ir_header->id,
+                'nama_komponen' => 'INFAQ DAERAH',
+                'jumlah' => 0
             ]);
         }
        
@@ -192,6 +485,12 @@ class KuController extends Controller
                 'nama_komponen' => 'INFAQ DESA',
                 'jumlah' => $request->infaq_desa
             ]);
+        }else{
+            $ir_detail_infaq_desa = tIrDetail::create([
+                'ir_id' => $ir_header->id,
+                'nama_komponen' => 'INFAQ DESA',
+                'jumlah' => 0
+            ]);
         }
         
 
@@ -202,6 +501,12 @@ class KuController extends Controller
                 'nama_komponen' => 'JARIYAH DAERAH',
                 'jumlah' => $request->jariyah_daerah
             ]);
+        }else{
+            $ir_detail_jariyah_daerah = tIrDetail::create([
+                'ir_id' => $ir_header->id,
+                'nama_komponen' => 'JARIYAH DAERAH',
+                'jumlah' => 0
+            ]);
         }
 
         // JARIYAH DESA
@@ -210,6 +515,12 @@ class KuController extends Controller
                 'ir_id' => $ir_header->id,
                 'nama_komponen' => 'JARIYAH DESA',
                 'jumlah' => $request->jariyah_desa
+            ]);
+        }else{
+            $ir_detail_jariyah_desa = tIrDetail::create([
+                'ir_id' => $ir_header->id,
+                'nama_komponen' => 'JARIYAH DESA',
+                'jumlah' => 0
             ]);
         }
 
@@ -220,22 +531,38 @@ class KuController extends Controller
                 'nama_komponen' => 'JARIYAH KELOMPOK',
                 'jumlah' => $request->jariyah_kelompok
             ]);
+        }else{
+            $ir_detail_jariyah_kelompok = tIrDetail::create([
+                'ir_id' => $ir_header->id,
+                'nama_komponen' => 'JARIYAH KELOMPOK',
+                'jumlah' => 0
+            ]);
         }
         
 
         $sum = tIrDetail::where('ir_id', $ir_header->id)->sum('jumlah');
         
         $ir_header->update([
-            'jumlah_total' => $sum
+            'jumlah_total' => $sum,
+            'status_id' => 1 // verifikasi
         ]);
+
+        
+        //verifikasi
+        $verifikasi = tVerifikasiIr::create([
+            'ir_id' => $ir_header->id,
+            'month' => $request->bulan,
+            'year' => $request->tahun,
+        ]);
+
 
          // Store a success message in the session
         session()->flash('success', 'Form submitted successfully');
 
-        Alert::success("Berhasil Menambahkan Data IR, Verifikasi Pembayaran oleh KU")->persistent("Close");
-        return redirect()->route('infaq_rutin.index_mobile');
+        Alert::success("Berhasil Menambahkan & Verifikasi Data IR oleh KU ")->persistent("Close");
+        return redirect()->route('ku_verifikasi.index');
     }
-    */
+    
 
     public function show($id)
     {

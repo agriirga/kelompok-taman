@@ -20,7 +20,7 @@
                     </ol>
                 </div>
                 <div class="body">
-                    {!! Form::open(['url' => route('infaq_rutin.store'),
+                    {!! Form::open(['url' => route('ku.store_ir_manual'),
                         'method' => 'post','files' => 'true', 'id'=>'form_submit' ]) !!}
                         @include('infaq_rutin.ku.create_ir.form')
                     {!! Form::close() !!}

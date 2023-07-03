@@ -34,7 +34,11 @@ Route::group(['middleware' => ['web', 'auth','revalidate']],function(){
     Route::get('/home', 'HomeController@index')->name('home');
 
     Route::resource('ku_verifikasi', 'KuController');
+    
+    Route::get('/ku/create_report_bulanan', 'KuController@createDataBulanan')->name('ku.create_data_bulanan');
+    Route::post('/ku/download_report_bulanan/', 'KuController@downloadDataBulanan')->name('ku.download_data_bulanan');
     Route::get('/ku/create_manual', 'KuController@createIrManual')->name('ku.create_ir_manual');
-
+    Route::post('/ku/store_manual', 'KuController@storeIrManual')->name('ku.store_ir_manual');//->middleware('prevent.form.resubmission');
+    
     
 });

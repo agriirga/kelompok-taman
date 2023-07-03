@@ -1,15 +1,15 @@
 <div class="row">
     <div class="col-sm-12">
-        <div class="form-group form-float{{ $errors->has('name') ? 'has-error': '' }} ">
-            {!! Form::label('name', 'Nama Jamaah ', ['class'=>'form-label']) !!}
+        <div class="form-group form-float{{ $errors->has('user_id') ? 'has-error': '' }} ">
+            {!! Form::label('user_id', 'Nama Jamaah ', ['class'=>'form-label']) !!}
             <div class="form-line">
-                {!! Form::select ('bulan', App\User::whereNotNull('username')->get()->pluck('name','id'),null,[
+                {!! Form::select ('user_id', App\User::whereNotNull('username')->get()->pluck('name','id'),null,[
                     'class' => 'js-selectize',
                     'placeholder' => 'Pilih Jamaah',
                     ]) 
                 !!}  
             </div>
-            {!! $errors->first('name', '<p class="error">:message</p>') !!}
+            {!! $errors->first('user_id', '<p class="error">:message</p>') !!}
         </div>
     </div>    
 

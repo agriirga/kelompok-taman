@@ -10,4 +10,10 @@ class tVerifikasiIr extends Model
     use SoftDeletes;
     protected $table = 't_verifikasi_ir';
     protected $guarded = [];
+
+
+    public function ir_header(){
+        return $this->belongsTo('App\tInfaqRutin','ir_id','id');
+    }
+
 }
