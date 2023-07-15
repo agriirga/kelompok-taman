@@ -47,9 +47,9 @@ class DaftarIrDataTable extends DataTable
                 return $total;
             })
 
-            ->addColumn('periode',function($request){
+            /*->addColumn('periode',function($request){
                 return $request->month->nama_bulan .  ' - '. $request->tahun;
-            })
+            })*/
             
 
             // ->addColumn('delete', function($request){ 
@@ -67,7 +67,7 @@ class DaftarIrDataTable extends DataTable
 
             // })
 
-        ->rawColumns(['verifikasi','delete','periode','show'])
+        ->rawColumns(['verifikasi','delete','show'])
         ->make('true');
     }
 
@@ -112,10 +112,10 @@ class DaftarIrDataTable extends DataTable
         return [
             (['data'=> 'verifikasi' ,'name' => 'verifikasi' , 'title' => '' ,'orderable' => false,'searchable' => false, 'exportable' => false, 'printable'  => false, 'width' => '25px']),
             (['data'=> 'show' ,'name' => 'show' , 'title' => '' ,'orderable' => false,'searchable' => false, 'exportable' => false, 'printable'  => false, 'width' => '25px']),
-            
-            (['data'=> 'periode' ,'name' => 'periode' , 'title' => 'Periode','orderable' => false,'searchable' => false,]),            
+            (['data'=> 'month.nama_bulan' ,'name' => 'month.nama_bulan' , 'title' => 'Bulan','searchable' => false,]),            
+            (['data'=> 'tahun' ,'name' => 'tahun' , 'title' => 'Tahun']),
             (['data'=> 'user.name' ,'name' => 'user.name' , 'title' => 'Nama']),            
-            (['data'=> 'jumlah_total' ,'name' => 'jumlah_total' , 'title' => 'Jumlah (Rupiah)']),
+            (['data'=> 'jumlah_total' ,'name' => 'jumlah_total' , 'title' => 'Jumlah (Rupiah)','searchable' => false]),
             (['data'=> 'status.nama_status' ,'name' => 'status.nama_status' , 'title' => 'Status']),
         ];
     }

@@ -84,6 +84,30 @@
                             </li>
                         </ul>
                     </li>    
+                @elseif(Auth::user()->hasRole('SA'))
+                    <li>
+                        <a href="javascript:void(0);" class="menu-toggle">
+                            <i class="material-icons">description</i>
+                            <span>IR</span>
+                        </a>
+                        <ul class="ml-menu">
+                            <li>
+                                <a href="{{ route('sa.akun.index') }}">Daftar Akun Jamaah</a>
+                            </li>
+                        
+                            <li>
+                                <a href="{{ route('ku_verifikasi.index') }}">Daftar IR Jamaah</a>
+                            </li>
+
+                            <li>
+                                <a href="{{ route('ku.create_ir_manual') }}">Tambahkan IR Baru (MANUAL)</a>
+                            </li>
+                            
+                            <li>
+                                <a href="{{ route('ku.create_data_bulanan') }}">Download Laporan Bulanan</a>
+                            </li>
+                        </ul>
+                    </li>
                 @else
                     <li>
                         <a href="{{ route('user.edit',Auth::id()) }}">

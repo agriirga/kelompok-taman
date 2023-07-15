@@ -34,7 +34,13 @@ Route::group(['middleware' => ['web', 'auth','revalidate']],function(){
     Route::get('/home', 'HomeController@index')->name('home');
 
     Route::resource('ku_verifikasi', 'KuController');
+    Route::get('/sa/index', 'SaController@index')->name('sa.akun.index');
+    Route::get('/sa/create_akun', 'SaController@create')->name('sa.akun.create');
+    Route::post('/sa/store_akun', 'SaController@buatAkunBaru')->name('sa.akun.store');
+   
+    Route::get('/sa/reset/{id}', 'SaController@resetPass')->name('sa.akun.reset');
     
+
     Route::get('/ku/create_report_bulanan', 'KuController@createDataBulanan')->name('ku.create_data_bulanan');
     Route::post('/ku/download_report_bulanan/', 'KuController@downloadDataBulanan')->name('ku.download_data_bulanan');
     Route::get('/ku/create_manual', 'KuController@createIrManual')->name('ku.create_ir_manual');

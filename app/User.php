@@ -43,7 +43,7 @@ class User extends Authenticatable implements UserResolver,AuditableContract,Can
     protected $fillable = [
         'name', 'email', 'password','no_telp','user_type_id','identity_number','address','verified','user_type_id',
         'nip','nik','tempat_lahir','tgl_lahir','jenis_kelamin','status_nikah','agama','alamat','kode_pos','is_verified',
-        'bank_id','no_rek','name_rek','npwp'
+        'bank_id','no_rek','name_rek','npwp','username'
     ];
 
     /**
