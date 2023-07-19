@@ -67,7 +67,7 @@ class DaftarIrDataTable extends DataTable
 
             // })
 
-        ->rawColumns(['verifikasi','delete','show'])
+        ->rawColumns(['verifikasi','show'])
         ->make('true');
     }
 

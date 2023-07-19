@@ -64,6 +64,25 @@ class UserTamanSeeder extends Seeder
                     'password' => bcrypt('taman' . $row->nik)
                 ]);
 
+                /*
+                if($row->pengurus)
+                {
+                    $user->update([
+                        'nik' => $row->nik,
+                        'password' => bcrypt('taman' . $row->nik)
+                    ]);
+
+                    echo "Pengurus: ". $user->name . '-'. $user->nik . PHP_EOL;
+
+                }else{
+                    $user->update([
+                        'nik' => $row->nik,
+                        // 'password' => bcrypt('taman' . $row->nik)
+                    ]);
+
+                    echo "Bukan Pengurus: ". $user->name . PHP_EOL;
+                }*/
+
                 echo "Kode: ". $user->nik . PHP_EOL;
             }else{
                 echo "User not Found: ". $row->username . PHP_EOL;
