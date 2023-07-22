@@ -10,6 +10,7 @@ use App\tInfaqRutin;
 use App\mBulan;
 use App\tVerifikasiIr;
 use App\tIrDetail;
+use App\User;
 
 use Alert;
 use Excel;
@@ -45,7 +46,7 @@ class KuController extends Controller
         return view('infaq_rutin.ku.lap_bulanan.create')->with(compact('tahun'));
     }
 
-    public function transformIrData($ir){
+    public function transformIrData($ir, $verif){
         $ir_detail = collect();
 
         if($ir->detail){
@@ -55,9 +56,14 @@ class KuController extends Controller
         }else{
             return null;
         }
-        
 
+    
         return $ir_detail;
+    }
+
+
+    public function mergingAllIr(){
+
     }
 
 
@@ -74,18 +80,48 @@ class KuController extends Controller
 
 
 
-        $list_ir_verified = tVerifikasiIr::with('ir_header.detail')->where('month',$bulan)->where('year',$tahun)->get();
+        // $list_ir_verified = tVerifikasiIr::with('ir_header.detail')->where('month',$bulan)->where('year',$tahun)->get();
+
+        
+        $list_ir_verified = tVerifikasiIr::with('ir_header.detail','bulan')->where('month',$bulan)->where('year',$tahun)->get();
+
+        $data  = $list_ir_verified->sortBy('ir_header.user_id');
+
+        $nama_bulan = mBulan::find($bulan);
+        //->selectRaw('sum(ir_header.detail.ir) as sum, users_editor_id'));
       
-            
-            $file_ir = Excel::create('Data_IR_'.$bulan.'_tahun_'. $tahun, 
-                    function($excel) use ($list_ir_verified, $bulan, $tahun){
+        // foreach($data as $key => $value){
+        //     if($key =="")
+        //         continue;
+
+        //     dd($data, $key, $value->pluck('ir_header.detail')->groupBy('nama_komponen'));
+
+        // }
+
+        // dd($data);
+
+            $ir_collect = array();
+           
+            $file_ir = Excel::create('Data IR Terverifikasi Bulan_'.$nama_bulan->nama_bulan.'_Tahun_'. $tahun, 
+                    function($excel) use ($list_ir_verified, $bulan, $tahun, $ir_collect){
 
                         $excel->setTitle('Data_IR_'.$bulan.'_tahun_'. $tahun);
                         $excel->setCreator('Kelompok Taman');
 
-                        $excel->sheet('Data IR',function($sheet) use ($list_ir_verified){
+                        
+                    
+
+                        $excel->sheet('Data IR',function($sheet) use ($list_ir_verified, $ir_collect){
                             $row = 1;
-                            $sheet->row($row,['Nama','Bulan','Tahun','IR','1/4 IR','Jimpitan','SDIT','Organisasi','Dhuafa','Pembinaan Generus',
+
+                            $sheet->setColumnFormat(array(
+                                'D:U' => 'Rp #.##,00',
+                            ));
+
+                            
+                            $sheet->setAllBorders('thin');
+
+                            $sheet->row($row,['Nama','Bulan','Keterangan','IR','1/4 IR','Jimpitan','SDIT','Organisasi','Dhuafa','Pembinaan Generus',
                                 'Beras Pondok','Bata Merah','Sodaqoh Kegiatan','Peramutan Masjid','CKM','Infaq Daerah','Infaq Desa','Jariyah Daerah', 'Jariyah Desa','Jariyah Kelompok','TOTAL']);
 
                             $total_ir = 0;
@@ -114,11 +150,8 @@ class KuController extends Controller
                                 if(is_null($verif->ir_header))
                                     continue;
 
-                                $ir_detail = $this->transformIrData($verif->ir_header);
-        
-                                if(is_null($ir_detail))
-                                    continue;
-                                
+                                $ir_detail = $this->transformIrData($verif->ir_header, $verif);
+                                                   
                                 $ir = $ir_detail["IR"];
                                     
                                 $total_ir+=$ir;
@@ -174,38 +207,67 @@ class KuController extends Controller
                                 $total_row =  $verif->ir_header->jumlah_total;
                                 $total_sum += $total_row;
                                 
-                                
 
-                                $sheet->row(++$row,[
-                                        $verif->ir_header->user->name,
-                                        $verif->ir_header->month->nama_bulan,
-                                        $verif->ir_header->tahun,
-                                        $ir,
-                                        $seperempat_ir,
-                                        $jimpitan,
-                                        $sdit,
-                                        $organisasi,
-                                        $dhuafa,
-                                        $pembinaan_generus,
-                                        $beras_pondok,
-                                        $bata_merah, 
-                                        $sodaqoh_kegiatan,
-                                        $peramutan_masjid,
-                                        $ckm,
-                                        $infaq_daerah,
-                                        $infaq_desa,
-                                        $jariyah_daerah,
-                                        $jariyah_desa,
-                                        $jariyah_kelompok,
-                                        $total_row,                                        
-                                    ]
-                                );
-        
+                                $ir_data = collect([
+                                    'bulan' => 1,
+                                    'ket' => $verif->ir_header->month->nama_bulan . ' - ' . $verif->ir_header->tahun .';',
+                                    'ir' => $ir,    
+                                    'seperempat_ir' => $seperempat_ir,
+                                    'jimpitan' => $jimpitan,
+                                    'sdit' =>   $sdit,
+                                    'organisasi' =>   $organisasi,
+                                    'dhuafa' =>   $dhuafa,
+                                    'pembinaan_generus'=>   $pembinaan_generus,
+                                    'beras_pondok' =>    $beras_pondok,
+                                    'bata_merah' =>     $bata_merah, 
+                                    'sodaqoh_kegiatan' =>    $sodaqoh_kegiatan,
+                                    'peramutan_masjid' =>   $peramutan_masjid,
+                                    'ckm' =>   $ckm,
+                                    'infaq_daerah' =>  $infaq_daerah,
+                                    'infaq_desa' =>$infaq_desa,
+                                    'jariyah_daerah' =>  $jariyah_daerah,
+                                    'jariyah_desa' =>  $jariyah_desa,
+                                    'jariyah_kelompok' => $jariyah_kelompok,
+                                    'total_row' =>$total_row,   
+                                
+                                ]);
+
+                                if(!isset($ir_collect[$verif->ir_header->user->username])) {
+                                    $ir_collect[$verif->ir_header->user->username] = $ir_data;
+                                }else{
+                                    $ir_collect = $this->mergeIrDetailDataByUsername($verif->ir_header->user->username, $ir_collect, $ir_data);
+                                }
                             }
 
-                            // dd($row);
-                            // $merge = 'A'. intval($row+1) .' :C'.intval($row+1);
-                            // $sheet->mergeCells("'".$merge."'");
+
+                            foreach($ir_collect as $username => $irc){
+                                $user = User::where('username' , $username)->first();
+
+                                $sheet->row(++$row,[
+                                        $user->name,
+                                        $irc['bulan'],
+                                        $irc['ket'],
+                                        $irc['ir'],
+                                        $irc['seperempat_ir'],
+                                        $irc['jimpitan'],
+                                        $irc['sdit'],
+                                        $irc['jimpitan'],
+                                        $irc['dhuafa'],
+                                        $irc['pembinaan_generus'],
+                                        $irc['beras_pondok'],
+                                        $irc['bata_merah'], 
+                                        $irc['sodaqoh_kegiatan'],
+                                        $irc['peramutan_masjid'],
+                                        $irc['ckm'],
+                                        $irc['infaq_daerah'],
+                                        $irc['infaq_desa'],
+                                        $irc['jariyah_daerah'],
+                                        $irc['jariyah_desa'],
+                                        $irc['jariyah_kelompok'],
+                                        $irc['total_row']                                        
+                                    ]
+                                );
+                            }
 
                             $sheet->row(++$row,[
                                 "",
@@ -230,8 +292,10 @@ class KuController extends Controller
                                 $total_jariyah_kelompok,
                                 $total_sum
                                 // $total_verif->ir_header->jumlah_total,                                        
-                            ]
-                        );
+                                ]
+                            );
+
+                           
                                                         
 
                         });
@@ -241,6 +305,21 @@ class KuController extends Controller
 
         
         
+    }
+
+
+    public function mergeIrDetailDataByUsername($username, $ir_collect, $ir_data){
+        
+        // dd($ir_collect[$username]["ir"], $ir_data["ir"]);
+
+        foreach($ir_collect[$username] as $key=> $value){
+            if (is_numeric($ir_collect[$username][$key]))
+                $ir_collect[$username][$key] = $ir_collect[$username][$key] + $ir_data[$key]; 
+            else
+                $ir_collect[$username][$key] = $ir_collect[$username][$key] . " " .  $ir_data[$key]; 
+        }
+
+        return $ir_collect;       
     }
 
 

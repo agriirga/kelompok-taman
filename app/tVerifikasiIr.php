@@ -16,4 +16,7 @@ class tVerifikasiIr extends Model
         return $this->belongsTo('App\tInfaqRutin','ir_id','id');
     }
 
+    public function bulan(){
+        return $this->belongsTo('App\mBulan','month','id');
+    }
 }
