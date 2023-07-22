@@ -269,8 +269,16 @@ class KuController extends Controller
                                 );
                             }
 
+                            $merge = "A" . strval($row+1) . ":C". strval($row+1);
+                            $sheet->mergeCells($merge);
+
+                            $total = "A" . strval($row+1) . ":U". strval($row+1);
+                            
+
+                            $sheet->getStyle($total)->getFont()->setBold(true);
+
                             $sheet->row(++$row,[
-                                "",
+                                "TOTAL",
                                 "",
                                 "",
                                 $total_ir,
@@ -295,6 +303,9 @@ class KuController extends Controller
                                 ]
                             );
 
+
+
+                            
                            
                                                         
 
