@@ -114,9 +114,9 @@ class KuController extends Controller
                         $excel->sheet('Data IR',function($sheet) use ($list_ir_verified, $ir_collect){
                             $row = 1;
 
-                            $sheet->setColumnFormat(array(
+                            /*$sheet->setColumnFormat(array(
                                 'D:U' => 'Rp #.##,00',
-                            ));
+                            ));*/
 
                             
                             $sheet->setAllBorders('thin');
