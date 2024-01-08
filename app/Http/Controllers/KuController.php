@@ -30,7 +30,7 @@ class KuController extends Controller
     public function createIrManual()
     {
         $yearNow = Carbon::today()->year;
-        $tahun = [$yearNow => $yearNow];
+        $lastYear = Carbon::today()->year -1 ;
         
         // $jatah = JatahJamaahTaman::where('user_id', $user_id)->first();
         
@@ -39,7 +39,10 @@ class KuController extends Controller
 
     public function createDataBulanan(){
         $yearNow = Carbon::today()->year;
-        $tahun = [$yearNow => $yearNow];
+        $lastYear = Carbon::today()->year -1 ;
+        
+        $tahun = [$lastYear => $lastYear , $yearNow => $yearNow];
+        
         
         // $jatah = JatahJamaahTaman::where('user_id', $user_id)->first();
         

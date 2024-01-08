@@ -53,8 +53,8 @@ class IrController extends Controller
     public function create()
     {
         $yearNow = Carbon::today()->year;
-        // $tahun = [$yearNow-1 => $yearNow-1, $yearNow => $yearNow];
-        $tahun = [$yearNow => $yearNow];
+        $tahun = [$yearNow-1 => $yearNow-1, $yearNow => $yearNow];
+        //$tahun = [$yearNow => $yearNow];
         
         $jatah = JatahJamaahTaman::where('user_id', Auth()->id())->first();
         
