@@ -40,6 +40,7 @@ class IrController extends Controller
             ->where('user_id',Auth::id())
             // ->where('tahun',2023)
             ->take(12)
+            ->orderBy('created_at','desc')
             ->get();
     
        return view('infaq_rutin.index_mobile')->with(compact('data'));    

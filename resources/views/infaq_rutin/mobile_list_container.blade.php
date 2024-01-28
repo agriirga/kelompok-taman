@@ -2,7 +2,7 @@
     @php
         // $items = ['Item 1', 'Item 2', 'Item 3', 'Item 4', 'Item 5', 'Item 6', 'Item 7', 'Item 8', 'Item 9', 'Item 10', 'Item 11', 'Item 12'];
         $items = $data;
-        $perPage = 12;
+        $perPage = 5;
         $page = isset($_GET['page']) ? $_GET['page'] : 1;
         $totalPages = ceil(count($items) / $perPage);
         $startIndex = ($page - 1) * $perPage;
@@ -53,7 +53,7 @@
     @endfor
     <div class="pagination">
         @if ($page > 1)
-            <a href="?page={{ $page - 1 }}">Prev</a>
+            <a href="?page={{ $page - 1 }}">Hal. Sebelumnya</a>
         @endif
         @for ($i = 1; $i <= $totalPages; $i++)
             @if ($i == $page)
@@ -63,7 +63,7 @@
             @endif
         @endfor
         @if ($page < $totalPages)
-            <a href="?page={{ $page + 1 }}">Next</a>
+            <a href="?page={{ $page + 1 }}">Hal. Selanjutnya</a>
         @endif
     </div>
 </div>
