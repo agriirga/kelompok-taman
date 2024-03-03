@@ -125,7 +125,7 @@ class KuController extends Controller
                             $sheet->setAllBorders('thin');
 
                             $sheet->row($row,['Nama','Bulan','Keterangan','IR','1/4 IR','Jimpitan','SDIT','Organisasi','Dhuafa','Pembinaan Generus',
-                                'Beras Pondok','Bata Merah','Sodaqoh Kegiatan','Peramutan Masjid','CKM','Infaq Daerah','Infaq Desa','Jariyah Daerah', 'Jariyah Desa','Jariyah Kelompok','TOTAL']);
+                                'Beras Pondok','Bata Merah','Sodaqoh Kegiatan','Peramutan Masjid','CKM','Infaq Daerah','Infaq Kelompok','Jariyah Daerah', 'Jariyah Desa','Jariyah Kelompok','TOTAL']);
 
                             $total_ir = 0;
                             $total_seperempat_ir = 0;
@@ -196,6 +196,12 @@ class KuController extends Controller
                                 $total_infaq_daerah +=$infaq_daerah;
 
                                 $infaq_desa = isset($ir_detail["INFAQ DESA"])  ? $ir_detail["INFAQ DESA"] : 0 ;
+                                
+                                $infaq_kelompok = isset($ir_detail["INFAQ KELOMPOK"])  ? $ir_detail["INFAQ KELOMPOK"] : 0 ;
+                                
+                                if($infaq_kelompok>0)
+                                    $infaq_desa = $infaq_kelompok;
+                                
                                 $total_infaq_desa+=$infaq_desa;
 
                                 $jariyah_daerah =isset($ir_detail["JARIYAH DAERAH"])  ? $ir_detail["JARIYAH DAERAH"] : 0 ;

@@ -222,7 +222,7 @@
 
     <div class="col-sm-4">
         <div class="form-group form-float{{ $errors->has('infaq_desa') ? 'has-error': '' }} ">
-            {!! Form::label('infaq_desa', 'Infaq Desa' , ['class'=>'form-label']) !!}
+            {!! Form::label('infaq_desa', 'Infaq Kelompok' , ['class'=>'form-label']) !!}
             <div class="form-line">
                 {!! Form::text('display_infaq_desa', null, ['class'=>'form-control','oninput' => 'getChange(this)']) !!} 
                 {!! Form::hidden('infaq_desa', 0, ['class'=>'form-control','onchange' => 'calculateSum()']) !!} 

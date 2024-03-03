@@ -225,7 +225,7 @@ class IrController extends Controller
         if($request->infaq_desa){
             $ir_detail_infaq_desa = tIrDetail::create([
                 'ir_id' => $ir_header->id,
-                'nama_komponen' => 'INFAQ DESA',
+                'nama_komponen' => 'INFAQ KELOMPOK',
                 'jumlah' => $request->infaq_desa
             ]);
         }
